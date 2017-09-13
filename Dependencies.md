@@ -1,0 +1,31 @@
+Last edit March 2014
+
+This page is a list of dependencies required to build [[xf86-input-wacom]] from source. 
+
+Warning: You may need a newer version of a dependency than what is provided by the distribution
+
+## Fedora, RHEL, CentOS ##
+yum install the following packages:
+<pre>
+xorg-x11-server-devel
+xorg-x11-util-macros
+libXi-devel
+libXrandr-devel
+libXext-devel
+libX11-devel
+libXinerama-devel
+libudev-devel
+</pre>
+
+## Debian, Ubuntu, Mint ##
+apt-get install the following packages
+<pre>
+xserver-xorg-dev
+xutils-dev
+libxi-dev
+libxrandr-dev
+libxext-dev
+libx11-dev
+libxinerama-dev
+libudev-dev
+</pre>
