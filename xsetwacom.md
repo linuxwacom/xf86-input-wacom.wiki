@@ -8,7 +8,7 @@ xsetwacom is a commandline utility to change wacom driver settings at runtime. T
 [[Configuring X|statically configured setting]]) whenever the device is
 unplugged, disabled or the X Server is restarted.
 
-> Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning. See also [[Table of new parameter names | #table-of-new-parameter-names ]]
+> Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning. See also [[Table of new parameter names | xsetwacom#table-of-new-parameter-names ]]
 
 # Usage #
 To list the applicable devices. 
