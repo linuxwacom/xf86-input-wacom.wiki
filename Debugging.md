@@ -2,7 +2,7 @@ Last Modified March 2011
 
 This page provides an overview on how to debug issues with the driver.
 
-# Enabling in-driver debugging statements #
+## Enabling in-driver debugging statements ##
 The simplest way to debug the driver is to enable the debug statements in
 the driver itself. There are two types of debug statements that can be
 enabled separately with [[xsetwacom]]:
@@ -26,7 +26,7 @@ The output is in the format "device name (debug level:function): actual message"
 Note: if the driver was built with ''--disable-debug'', no debug messages
 can be printed.
 
-# Using gdb #
+## Using gdb ##
 In most cases, [http://www.gnu.org/software/gdb/ gdb] is the fastest and most comprehensive way to find an issue with the driver. The learning curve of getting to know gdb quickly pays off. However, because X is a windowing system '''you need two machines to debug the driver'''. Otherwise, whenever you halt the driver, you also halt the X server and thus lose control over any windows.
 The second machine doesn't need to be fancy, you just need it to ssh into the machine running the driver. In all the commands below, it is assumed that you are executing them from a separate machine, ssh'd into the first machine. Also, you need root/sudo rights to debug with gdb as the X server runs as root.
 
