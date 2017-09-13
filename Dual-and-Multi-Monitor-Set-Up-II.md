@@ -38,9 +38,9 @@ In this example, the three available outputs are "VGA1", "LVDS1" and "DVI1". To 
 
 ## MapToOutput Without xrandr (eg. DTU-1031X): ##
 <pre>
-  xsetwacom set <pen id> maptooutput 1280x780+1280+0
+  xsetwacom set **pen id** maptooutput 1280x780+1280+0
 </pre>
-Where <pen id> is obtained from 
+Where **pen id** is obtained from 
 <pre>
   xsetwacom --list
 </pre>
