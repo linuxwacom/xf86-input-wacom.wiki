@@ -1,13 +1,14 @@
 
 <!--- NOTE TO EDITORS: This page makes use of the noinclude tag and is included from multiple other pages. When editing, ensure that the content outside the tags is appropriate as a short summary --->
 <noinclude>
+
 xsetwacom is a commandline utility to change wacom driver settings at runtime. This includes direct settings of driver properties but also several 'indirect' settings (i.e. the xsetwacom command does not relate directly to a single property). For a detailed description of xsetwacom's commands and options, please refer to the man page. Also see [[Tablet Configuration|Tablet Configuration]] for examples of how to use xsetwacom. This page provides a general overview and describes some of the [[#xsetwacom Command Parameter Usage|quirks]] you may encounter.
 
 '''Any setting changed by xsetwacom will be reset to default''' (or a
 [[Configuring X|statically configured setting]]) whenever the device is
 unplugged, disabled or the X Server is restarted.
 
-> Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning. See also [[#Table of New Parameter Names]]
+> Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning. See also [[Table of new parameter names | #table-of-new-parameter-names ]]
 
 # Usage #
 To list the applicable devices. 
