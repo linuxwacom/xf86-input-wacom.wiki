@@ -50,12 +50,12 @@ Another option is to not use the GNOME Control Center at all and instead use [[x
 
 For example, you could do something like:
 
-<code>
+<pre>
 xsetwacom set "Wacom Bamboo Pad pad" Button 1 "key esc" <br>
 xsetwacom set "Wacom Bamboo Pad pad" Button 3 "key F11" <br>
 xsetwacom set "Wacom Bamboo Pad pad" Button 8 "key ctrl alt t" <br>
 xsetwacom set "Wacom Bamboo Pad pad" Button 9 "key p" <br>
-</code>
+</pre>
 
 after running '''xsetwacom --list''' to get the name of the device in the first set of quotes.
 
