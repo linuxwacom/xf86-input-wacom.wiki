@@ -1,3 +1,7 @@
+     
+
+USB tablets with touch include USB tablet PCs and the Bamboo Pen & Touch series of tablets. Because their stylus/eraser & touch or touch/pad are exported as two separate kernel devices they have some idiosyncrasies we'll explore briefly. BambooPT examples will be shown because except for the pad (tablet buttons) they also apply to a USB tablet PC. 
+See also [[Touch Arbitration]] in the kernel driver wiki.
 
 ### X servers 1.8 & 1.9 ###
 Usually only one snippet is enough as you cannot configure dependent devices.  The USB devices with touch appear to be an exception, but that's only because their touch is a separate device.
