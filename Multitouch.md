@@ -1,3 +1,5 @@
+Last Updated March 2013
+
 Wacom has provided multitouch capable tablet digitizer/touchpad and tablet PC digitizer/touchscreen combinations for several years now.  Initially multitouch was limited to two finger touch (2FGT).  Wacom has since introduced more capable touch hardware.  The third generation BambooPT and Intuos5 touch tablets have 16FGT, while the Cintiq 24HD touch has 10FGT.  The tablet PCs with Product IDs 0x100, 0x101, and 0x4001 all have 10FGT.
 
 With the addition of the mt.h (multi-touch header) to the 2.6.38 kernel and the multitouch code to the 1.12 X Server (X Input 2.2) the plumbing is in place for true linux multitouch that can use the full  capabilities of the Wacom touch hardware.
