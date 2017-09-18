@@ -1,7 +1,8 @@
 Last edited January 2014
 
 ### Why linuxwacom and xf86-input-wacom? ###
-[[xf86-input-wacom]] was created as a fork of [[linuxwacom]] for the following reasons:
+xf86-input-wacom was created as a fork of [linuxwacom](http://linuxwacom.sourceforge.net/index_old.php) for the following reasons:
+
 * linuxwacom has collected some amount of cruft over the years, including some amount of ifdefs that attempt to support every X server version since XFree86-4.
 * xf86-input-wacom is an X11-only driver, the kernel driver is not part of xf86-input-wacom.
 
@@ -9,7 +10,7 @@ xf86-input-wacom is the preferred driver for X Servers 1.7 and later. linuxwacom
 
 ### Which devices are supported? ###
 
-See [[Supported Devices]]
+See the [Device IDs](https://github.com/linuxwacom/input-wacom/wiki/Device-IDs) page.
 
 ### How do I configure my device? ###
 
