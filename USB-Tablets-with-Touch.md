@@ -6,7 +6,7 @@ See also [[Touch Arbitration]] in the kernel driver wiki.
 ### X servers 1.8 & 1.9 ###
 Usually only one snippet is enough as you cannot configure dependent devices.  The USB devices with touch appear to be an exception, but that's only because their touch is a separate device.
 
-The following example shows a BambooPT 52-wacom-options.conf in /etc/X11/xorg.conf.d with two snippets for the two different devices.  A more detailed discussion of 52-wacom-options.conf use is given in [[xorg.conf.d]].  Notice the ''Driver "wacom"'' line is not needed and a suitable ''Identifier'' is chosen.  Identify each input tool's device name with [[xsetwacom|xsetwacom list]].  This will let you determine what keyword(s) will be useful for a match.  In this case the device "Pen" has stylus as the parent and eraser as the dependent tool.  For "Finger" touch is the parent and pad the dependent tool.  Separate Options valid for each device are applied.
+The following example shows a BambooPT 52-wacom-options.conf in /etc/X11/xorg.conf.d with two snippets for the two different devices.  A more detailed discussion of 52-wacom-options.conf use is given in [[xorg.conf.d]].  Notice the ''Driver "wacom"'' line is not needed and a suitable ''Identifier'' is chosen.  Identify each input tool's device name with [[xsetwacom]].  This will let you determine what keyword(s) will be useful for a match.  In this case the device "Pen" has stylus as the parent and eraser as the dependent tool.  For "Finger" touch is the parent and pad the dependent tool.  Separate Options valid for each device are applied.
 <pre>
 Section "InputClass"
 	Identifier "Wacom Bamboo Presscurve and Area configurations"
