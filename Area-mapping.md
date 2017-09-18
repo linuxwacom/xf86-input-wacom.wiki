@@ -1,4 +1,4 @@
-The GTK+ toolkit is known to have have problems working with tablets in a multi-head Xinerama setup. These bugs manifest themselves as an offset between the position of the pointer (as drawn by the X server) and the position of the brush (as interpreted by e.g. GIMP). Several bugs exist in the GNOME bugzilla (see [https://bugzilla.gnome.org/show_bug.cgi?id#66813 Bug 68813], [https://bugzilla.gnome.org/show_bug.cgi?id=634977 Bug 634977], and [https://bugzilla.gnome.org/show_bug.cgi?id#602733 Bug 602733]) but no solution has yet been accepted upstream.
+The GTK+ toolkit is known to have have problems working with tablets in a multi-head Xinerama setup. These bugs manifest themselves as an offset between the position of the pointer (as drawn by the X server) and the position of the brush (as interpreted by e.g. GIMP). Several bugs exist in the GNOME bugzilla (see [Bug 68813](https://bugzilla.gnome.org/show_bug.cgi?id#66813), [Bug 634977](https://bugzilla.gnome.org/show_bug.cgi?id=634977) , and [Bug 602733](https://bugzilla.gnome.org/show_bug.cgi?id#602733) but no solution has yet been accepted upstream.
 
 In some cases, it is possible to work around offset issues triggered by using 'MapToOutput'. This page describes the process of using the 'Area' property to achieve the same effect.
 
@@ -139,6 +139,3 @@ def map_tablet_onto(tablet, desktop, monitor):
 if __name__=="__main__":
     main()
 </pre>
-
-
-[[Category:HOWTO]]
