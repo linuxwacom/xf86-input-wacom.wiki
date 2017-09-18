@@ -1,13 +1,10 @@
-
-<!-- NOTE TO EDITORS: this page uses noinclude to allow simple MapToOutput instructions be included elsewhere -->
-<noinclude>
-'''Requirements'''
+###Requirements###
 * X Server 1.8 or later
 * xf86-input-wacom-0.10.9 or later
 
 ## MapToOutput ##
 Tip: The '''MapToOutput''' [[xsetwacom]] parameter requires at least xf86-input-wacom-0.11.99.1 to work with the NVIDIA binary driver. See [[Dual_and_Multi-Monitor_Set_Up#Coordinate_Transformation_Matrix|Coordinate Transformation Matrix]] instead.
-</noinclude>
+
 
 The wacom driver does not support multi-monitor setups directly - handling of such setups is handled by the X Server. [[xsetwacom]] does however provide a parameter to easily map a tablet to a screen
 
