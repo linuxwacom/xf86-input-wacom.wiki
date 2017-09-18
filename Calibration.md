@@ -1,12 +1,12 @@
-Last Edit March 2011‎
+>Last Edit March 2011‎
 
 Calibration is necessary when the pointer on the screen does not coincide with where the input tool is located on the tablet.  This is usually most noticeable on screen-mounted tablets (e.g. Tablet PCs or Cintiqs), often after rotation.  Sometimes this may also be the cause of the input tool not reaching a particular monitor's edge or edges.
 
 There can be multiple causes of misalignment.  It may come about if the video driver is not reporting the coordinates quite correctly or a hardware problem, e.g. video chipset (firmware) etc.  Or even just from the [http://en.wikipedia.org/wiki/Parallax parallax] of your working position.  Parallax is present in tablet PC's and Cintiq's because the digitizer and LCD screen are two separate devices layered on each other, so there is some physical depth inherent in the combination of the devices.
 
-The default coordinate settings for your tablet or tablet PC that are used by the Wacom drivers are usually accurate.  The Wacom USB kernel driver supplies the default USB Wacom Tablet Area values for each model to the [[xf86-input-wacom]] X driver.  The X driver then scales the tablet's area into the screen's resolution. The X driver also handles translation into the resolution the X server uses (points/meter).  With Wacom Serial tablet PC's (ISDV4 devices) it's a different story because there is only "one model" and querying the tablet (isdv4GetRanges) returns the Wacom Tablet Area values.  In the previous driver [(linuxwacom)](http://linuxwacom.sourceforge.net/index_old.php) the Wacom Serial graphics tablet's Wacom Tablet Area values were defined in the X driver, like usb tablets in the kernel driver.
+The default coordinate settings for your tablet or tablet PC that are used by the Wacom drivers are usually accurate.  The Wacom USB kernel driver supplies the default USB Wacom Tablet Area values for each model to the xf86-input-wacom X driver.  The X driver then scales the tablet's area into the screen's resolution. The X driver also handles translation into the resolution the X server uses (points/meter).  With Wacom Serial tablet PC's (ISDV4 devices) it's a different story because there is only "one model" and querying the tablet (isdv4GetRanges) returns the Wacom Tablet Area values.  In the previous driver [(linuxwacom)](http://linuxwacom.sourceforge.net/index_old.php) the Wacom Serial graphics tablet's Wacom Tablet Area values were defined in the X driver, like usb tablets in the kernel driver.
 
-Fortunately the xf86-input-wacom X driver allows the user to override the default values with user specified settings when needed.  Wacom USB graphics tablets also may want to use the [[xsetwacom]] or [[[Configuring X#Hotplugging setup with udev|static options]] area settings described in [[Calibration#Apply the Coordinates|Apply the Coordinates]] below to correct an improper screen aspect ratio (tablet to monitor) especially with a wide screen monitor.  Don't want ellipses when trying to draw circles!
+Fortunately the xf86-input-wacom X driver allows the user to override the default values with user specified settings when needed.  Wacom USB graphics tablets also may want to use the [[xsetwacom]] or [[static options|Configuring X#Hotplugging setup with udev]] area settings described in [[Apply the Coordinates|Calibration#Apply-the-Coordinates]] below to correct an improper screen aspect ratio (tablet to monitor) especially with a wide screen monitor.  Don't want ellipses when trying to draw circles!
 
 ## Find Your Actual Coordinates ##
 There are a few different ways to accomplish this.
@@ -27,13 +27,16 @@ Or you can look in the Xorg.0.log file in /var/log for something like:
 If you have a serial or usb tablet PC or usb tablet it will also tell you what port or device input event the data is coming in on.  Usually tty/S0 for serial tablet PC's.
 
 ### Calibration Programs ###
-Several calibration programs are available.  One such you can use is [[External applications#xinput_calibrator|xinput_calibrator]].  To install it a tarball, several packages for different distributions, and a Ubuntu PPA are available. Entering in a console:
+Several calibration programs are available.  One such you can use is [[xinput_calibrator|External applications#other-utilities]].  To install it a tarball, several packages for different distributions, and a Ubuntu PPA are available. Entering in a console:
 
+<pre>
   xinput_calibrator --list
+</pre>
 
 will return a list of devices xinput_calibrator thinks it can calibrate.  Using either the ID # or "device name" (in quotes) returned proceed to calibrate your device.  Four cross hairs will appear in sequence and on finishing xinput-calibrator will return output similar to the following.  '''Be sure''' to be in your normal working postition and to hold the stylus as you normally do, to take parallax into account, when calibrating.
 
-{{Warning|reason#Xinput_calibrator's (an external program not part of the linuxwacom project) output describes out-of-date information on how to configure your device.}}
+>Warning: Xinput_calibrator's(an external program not part of the linuxwacom project) output describes out-of-date information on how to configure your device.
+
 <pre>
 ~$ xinput_calibrator --device "9"
 Calibrating standard Xorg driver "Wacom BambooFun 2FG 4x5 Pen stylus"
@@ -51,7 +54,7 @@ Calibrating standard Xorg driver "Wacom BambooFun 2FG 4x5 Pen stylus"
 
 Change '!!Name_Of_TouchScreen!!' to your device's name in the config above.
 </pre>
-Although xinput_calibrator suggests the deprecated [[Configuring_X#Hotplugging setup with HAL|HAL configuration]] we just need the coordinate values it has determined.  You can see the default values but the 4 values you are interested in are under the ''Making the calibration permanent'' heading.  You'll want to repeat the calibration several times and use the smallest and largest values or perhaps an average if you see no trend.  Then use coordinate values in [[Calibration#Apply the Coordinates|Apply the Coordinates]] below.
+Although xinput_calibrator suggests the deprecated [[HAL configuration|https://github.com/linuxwacom/xf86-input-wacom/wiki/Configuring-X#hotplugging-with-hal]] we just need the coordinate values it has determined.  You can see the default values but the 4 values you are interested in are under the ''Making the calibration permanent'' heading.  You'll want to repeat the calibration several times and use the smallest and largest values or perhaps an average if you see no trend.  Then use coordinate values in [[Apply the Coordinates|Calibration#Apply-the-Coordinates]] below.
 
 ### xinput test ###
 If you have a usb tablet a convenient way to read your default values from Xorg.0.log is to first unplug your tablet's usb cable.  Then enter in a terminal:
@@ -92,7 +95,7 @@ But if calibration showed different coordinate values then substitute them in in
 
 Notice negative TopX & Y values are allowed.  You'll need add these commands to a startup script as they will not survive a reboot.  And  use the appropriate "device name" for each device you want to apply the coordinate values to.
 
-Of course you can also apply the coordinates statically to the wacom.conf in [[Configuring X#Hotplugging setup with udev|xorg.conf.d]] or to the [[Configuring X#Manual setup in the xorg.conf|xorg.conf]] using:
+Of course you can also apply the coordinates statically to the wacom.conf in [[xorg.conf.d|Configuring X#Hotplugging setup with udev]] or to the [[xorg.conf|Configuring X#Manual setup in the xorg.conf]] using:
 <pre>
 Option "TopX" "-20"
 Option "TopY" "12"
