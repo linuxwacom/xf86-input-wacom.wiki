@@ -1,4 +1,4 @@
-[[xf86-input-wacom]] supports a number of button actions - sequences of button or key presses that are sent whenever the matching physical button changes state.
+xf86-input-wacom supports a number of button actions - sequences of button or key presses that are sent whenever the matching physical button changes state.
 The properties that configure these actions are:
 * "Wacom Button Actions" defines the actions for the physical buttons on the tool, in-order.
 * "Wacom Wheel Buttons" defines the actions for the wheels (if any) on the tool
