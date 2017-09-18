@@ -1,16 +1,16 @@
-###Requirements###
+### Requirements ###
 * X Server 1.8 or later
 * xf86-input-wacom-0.10.9 or later
 
 ## MapToOutput ##
-Tip: The '''MapToOutput''' [[xsetwacom]] parameter requires at least xf86-input-wacom-0.11.99.1 to work with the NVIDIA binary driver. See [[Dual_and_Multi-Monitor_Set_Up#Coordinate_Transformation_Matrix|Coordinate Transformation Matrix]] instead.
+Tip: The '''MapToOutput''' [[xsetwacom]] parameter requires at least xf86-input-wacom-0.11.99.1 to work with the NVIDIA binary driver. See [[Coordinate Transformation Matrix|Dual-and-Multi-Monitor-Set-Up#coordinate-transformation-matrix|]] instead.
 
 
 The wacom driver does not support multi-monitor setups directly - handling of such setups is handled by the X Server. [[xsetwacom]] does however provide a parameter to easily map a tablet to a screen
 
 The ''MapToOutput'' parameter maps the wacom tablet to a specific screen. ''MapToOutput'' takes an output name as parameter and then adjusts the coordinate transformation matrix to the screen size of that output. The monitor names can be obtained with the ''xrandr'' tool (e.g. ''VGA1''). 
 
-<noinclude>
+
 <pre>
 $ xrandr
 Screen 0: minimum 320 x 200, current 3360 x 1200, maximum 8192 x 8192
@@ -32,13 +32,13 @@ DVI1 disconnected (normal left inverted right x axis y axis)
 </pre>
 
 In this example, the three available outputs are "VGA1", "LVDS1" and "DVI1". 
-</noinclude>
 
 To map a tool to the VGA monitor, simply run
 
+<pre>
   xsetwacom set "Wacom Intuos4 6x9 stylus" MapToOutput VGA1
+</pre>
 
-<noinclude>
 [[xsetwacom]] then goes off, gets the screen size for the given output (in relation to the total desktop) and calculates a 3x3 matrix that maps the tablet input range to the given output. This matrix is set as the server's "Device Transformation Matrix". You can check the matrix by running xinput and looking at the value of this property.
   xinput list-props "Wacom Intuos4 6x9 stylus"
 
@@ -241,6 +241,6 @@ So now the xinput commands to set the device to the desired monitor are these.
 '''Note''' The xinput command does not last through a restart.  See below.
 
 ## To Have the Settings Last Through a Reboot ##
-You have to apply the xinput or xsetwacom command with each restart or rotation.  You should be able to add it to your xsetwacom start up script, if you have one.  Otherwise run it from a convenient start up script.  A sample start up script is shown in [[Tablet_Configuration#Sample_Runtime_Script|Sample Runtime Script]].  Add the appropriate command for each device (stylus, eraser, and cursor) to its section.
+You have to apply the xinput or xsetwacom command with each restart or rotation.  You should be able to add it to your xsetwacom start up script, if you have one.  Otherwise run it from a convenient start up script.  A sample start up script is shown in [[Tablet-Configuration-2:-Example-scripts]].  Add the appropriate command for each device (stylus, eraser, and cursor) to its section.
 
-</noinclude>
+
