@@ -1,4 +1,4 @@
-This page describes the coding style used in [[xf86-input-wacom]]. If you
+This page describes the coding style used in xf86-input-wacom (this repo). If you
 submit a patch please make sure the style adheres to this guideline or the
 patch may be rejected.
 
@@ -44,7 +44,7 @@ Each new file requires the following line at the bottom of the file:
 >Tip: The above line will cause vim to autoconfigure indentation and tab settings
 
 ## Doxygen style ##
-[[xf86-input-wacom]] has a strict requirement on [http://www.doxygen.org doxygen]. This means that ''any'' new function must have doxygen comments explaining the function's purpose, it's input and its output. Very few exception will be granted.
+xf86-input-wacom has a strict requirement on [http://www.doxygen.org doxygen]. This means that ''any'' new function must have doxygen comments explaining the function's purpose, it's input and its output. Very few exception will be granted.
 
 We use javadoc-style comments with autobrief enabled. Thus, [http://www.stack.nl/~dimitri/doxygen/commands.html doxygen keywords] need to be prefixed with "''@''" and the first line of a comment must be a summary of the function.
 
@@ -58,7 +58,7 @@ The three most common keywords and their usage are:
 
 A function description should be brief and comprehensive, describing the '''intent''' of the function, but not necessarily the details of how it works. 
 
-The [[xf86-input-wacom]] driver is not a library, no-one cares about our header files. Our comments are to aid driver developers only and thus comments must be placed before the ''code'' of the function, not in the declaration of the function.
+The xf86-input-wacom driver is not a library, no-one cares about our header files. Our comments are to aid driver developers only and thus comments must be placed before the ''code'' of the function, not in the declaration of the function.
 
 Example:
 <pre>
@@ -89,5 +89,3 @@ int allocate_and_copy(const struct foo *foos, int filter, char **data)
 </pre>
 
 The aim for any function description is that anyone reading the comment should be able to [[#Writing tests|write a test]] against this function ''without ever looking at the function code.''
-
-[[Category:DeveloperPages]]
