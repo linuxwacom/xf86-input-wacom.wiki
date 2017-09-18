@@ -1,10 +1,10 @@
 
-This page is a list of external applications that can make use of Wacom tablets or TabletPCs under Linux. Please keep this list short and representitive of the best programs in their respective fields.
+This page is a list of external applications that can make use of Wacom tablets or TabletPCs under Linux. Please keep this list short and representative of the best programs in their respective fields.
 
 ## Graphics ##
 * [GIMP](http://www.gimp.org/): A freely distributed program for such tasks as photo retouching, image composition and image authoring. Brushes support pressure, tilt, and rotation.
 
-* [Krita]
+* [Krita](https://krita.org/en/):  A generic image manipulation/painting application in the style of Photoshop or GIMP. The focus is on painting.
 
 * [Inkscape](http://inkscape.org/): A vector graphics editor with capabilities similar to Illustrator, CorelDraw, or Xara X. Calligraphy tool supports pressure and tilt.
 
@@ -19,7 +19,7 @@ This page is a list of external applications that can make use of Wacom tablets 
 ### Graphical Configuration Tools ###
 
 #### for xf86-input-wacom #### 
-* [Wacom Graphics Tablet](http://git.gnome.org/browse/gnome-control-center/tree/panels/wacom ): A [GNOME control center](http://git.gnome.org/browse/gnome-control-center) applet.  Using both the gnome-settings-daemon [ wacom plugin](http://git.gnome.org/browse/gnome-settings-daemon/tree/plugins/wacom) and [libwacom](https://github.com/linuxwacom/libwacom) the applet is gaining a full [http://blogs.gnome.org/cosimoc/2012/09/11/wacom-3-6/ feature set].
+* [Wacom Graphics Tablet](http://git.gnome.org/browse/gnome-control-center/tree/panels/wacom ): A [GNOME control center](http://git.gnome.org/browse/gnome-control-center) applet.  Using both the gnome-settings-daemon [ wacom plugin](http://git.gnome.org/browse/gnome-settings-daemon/tree/plugins/wacom) and [libwacom](https://github.com/linuxwacom/libwacom) the applet is gaining a full [feature set](http://blogs.gnome.org/cosimoc/2012/09/11/wacom-3-6/).
 
 * [Wacom Tablet](http://kde-apps.org/content/show.php/wacom+tablet?content=114856) : A KDE 4 KCModule.  This KDE system tool implements a GUI for the Wacom Linux Drivers and extends it with profile support to handle different button/pen layouts per profile.
 
