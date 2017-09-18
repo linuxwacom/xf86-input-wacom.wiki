@@ -1,6 +1,6 @@
 Last edit March 2014
 
-This page is a list of dependencies required to build [[xf86-input-wacom]] from source. 
+This page is a list of dependencies required to build xf86-input-wacom from source. 
 
 Warning: You may need a newer version of a dependency than what is provided by the distribution
 
