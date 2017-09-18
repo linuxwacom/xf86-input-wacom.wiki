@@ -33,7 +33,7 @@ Finally, using the origin and the width of our virtual tablet, we need to obtain
 Again, if you're running an old version of linuxwacom, you may need to use 'set' with each of TopX, TopY, BottomX, and BottomY instead to save your user-defined area.
 
 ### To Have the Settings Last Through a Reboot ###
-You have to apply the xsetwacom command with each restart or rotation.  You should be able to add it to your xsetwacom start up script, if you have one.  Otherwise run it from a convenient start up script.  A sample start up script is shown in [[Tablet_Configuration#Sample_Runtime_Script|Sample Runtime Script]].  Add the appropriate command for each device (stylus, eraser, and cursor) to its section.
+You have to apply the xsetwacom command with each restart or rotation.  You should be able to add it to your xsetwacom start up script, if you have one.  Otherwise run it from a convenient start up script.  A sample start up script is shown in [[Tablet-Configuration-2:-Example-scripts]].  Add the appropriate command for each device (stylus, eraser, and cursor) to its section.
 
 =# Python implementation ##
 The short Python program below can be copy/pasted and run to determine the correct numbers. You'll need to set the tablet and monitor resolutions to match your own setup.
