@@ -4,7 +4,7 @@ This page is a list of external applications that can make use of Wacom tablets 
 ## Graphics ##
 * [GIMP](http://www.gimp.org/): A freely distributed program for such tasks as photo retouching, image composition and image authoring. Brushes support pressure, tilt, and rotation.
 
-* [Krita](https://krita.org/en/):  A generic image manipulation/painting application in the style of Photoshop or GIMP. The focus is on painting.
+* [Krita](https://krita.org/en/):  A generic painting application in the style of Photoshop or GIMP. 
 
 * [Inkscape](http://inkscape.org/): A vector graphics editor with capabilities similar to Illustrator, CorelDraw, or Xara X. Calligraphy tool supports pressure and tilt.
 
