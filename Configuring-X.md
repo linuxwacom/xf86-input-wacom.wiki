@@ -55,7 +55,7 @@ X Servers 1.5 or later (released Sep 3, 2008 [http://lists.x.org/archives/xorg/2
 
 Each device type (stylus, erasor, etc.) needs to be added as a separate InputDevice section and will appear as its own input device in X.
 
-The usb symlinks <code>/dev/input/wacom</code> and <code>/dev/input/wacom-touch</code> will only work if you have the correct wacom.rules file in your distribution's appropriate udev rules.d directory.  See [[fixed device files with udev]].
+The usb symlinks <code>/dev/input/wacom</code> and <code>/dev/input/wacom-touch</code> will only work if you have the correct wacom.rules file in your distribution's appropriate udev rules.d directory.  See [fixed device files with udev](https://github.com/linuxwacom/input-wacom/wiki/Fixed-device-files-with-udev).
 
 '''NOTE:  <code>Option "ForceDevice" "ISDV4"</code> was deprecated starting with xf86-input-wacom-0.10.8.'''  You can remove it from your xorg.conf sections if using 0.10.8 or later.
 
