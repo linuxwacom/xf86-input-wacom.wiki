@@ -42,11 +42,11 @@ This behavior was noticed sometime around 2012, but GNOME was of the opinion tha
 
 #### wacom-gnome-compat.sh ####
 
-The [https://gist.github.com/jigpu/fde784840ba5731726e7382952b0d5ed <code>wacom-gnome-compat.sh</code>] script was created as a workaround that allows you to configure the X driver so that your tablet sends the X11 buttons expected by GNOME. The script asks you to press each button on your tablet in turn and then 'q' to quit. Once done, it provides both a list of xsetwacom commands that can be used to temporarily change the button assignments, as well as an [[Xorg.conf.d|xorg.conf.d snippet]] that is a more permanant and hassle-free change.
+The [https://gist.github.com/jigpu/fde784840ba5731726e7382952b0d5ed <code>wacom-gnome-compat.sh</code>] script was created as a workaround that allows you to configure the X driver so that your tablet sends the X11 buttons expected by GNOME. The script asks you to press each button on your tablet in turn and then 'q' to quit. Once done, it provides both a list of xsetwacom commands that can be used to temporarily change the button assignments, as well as an [[xorg.conf.d snippet|Xorg.conf.d]] that is a more permanant and hassle-free change.
 
 #### xsetwacom ####
 
-Another option is to not use the GNOME Control Center at all and instead use [[xsetwacom]] to configure the tablet buttons to act as keyboard keys. See [[Tablet Configuration|Tablet Configuration]] for instructions on how to use xsetwacom. The primary downsides to using xsetwacom are that you can't use it to send mouse buttons to applications (since GNOME will intercept them [[Tablet Configuration#gnome-settings-daemon|unless disabled]]), and that the commands must be re-run any time the X server is restarted or the tablet reconnected (so you may want to use a startup script like the one discussed in [[Tablet Configuration#Sample Runtime Script|Tablet Configuration]]).
+Another option is to not use the GNOME Control Center at all and instead use [[xsetwacom]] to configure the tablet buttons to act as keyboard keys. See [[Tablet Configuration|Tablet-Configuration-1]] for instructions on how to use xsetwacom. The primary downsides to using xsetwacom are that you can't use it to send mouse buttons to applications (since GNOME will intercept them [[unless disabled|Tablet-Configuration-1#gnome-settings-daemon]]), and that the commands must be re-run any time the X server is restarted or the tablet reconnected (so you may want to use a startup script like the one discussed in [[Tablet Configuration|Tablet-Configuration-2:-Example-scripts]]).
 
 For example, you could do something like:
 
