@@ -17,23 +17,23 @@ See the [Device IDs](https://github.com/linuxwacom/input-wacom/wiki/Device-IDs) 
 See [[Building the driver]] and [[Configuring X]]
 
 ### Are there any graphical configuration tools? ###
-Both GNOME and KDE configuration GUIs are available.  See [[External applications#Graphical Configuration Tools|Graphical Configuration Tools]].
+Both GNOME and KDE configuration GUIs are available.  See [[Graphical Configuration Tools|External-Applications#graphical-configuration-tools]].
 
 ### How do I calibrate my tablet or tablet PC? ###
-See the [[Calibration#Calibration|Calibration HOWTO]].
+See [[Calibration]].
 
 ### How do I customize my tablet or tablet PC settings? ###
-See the [[Tablet Configuration|Tablet Configuration HOWTO]].
+See the [[Tablet Configuration 0]] [[Tablet Configuration 1]] and [[Tablet Configuration 2: Example Scripts]].
 
 ### How do I get a xsetwacom configuration to survive a hotplug event? ###
 In order to have your tablet configuration, set by run-time xsetwacom commands, survive the use of a KVM switch or other hotplug event the Linux Wacom Project hosts [[wdaemon]].  This is an update by Peter Hutterer of the original ''wdaemon'' by Aristeu Rozanski.  The original wdaemon is linked at the bottom of the section [[Linuxwacom HOWTO#Hotplugging the device|Tablet Hotplugging]].  Wdaemon is different from other solutions, such as daemons that monitor DBus for hotplug events and reapply a xsetwacom script, in that it provides a permanent virtual kernel device that looks exactly like the physical tablet to userspace.  In effect it virtually disables tablet hotplugging.
 
 ### How do I get the special features of my stylus to work? ###
 
-There are many different types of styli, mice, and pucks. All of them work to varying degrees, so if you are running into trouble, please send an email to the [[mailing lists]].
+There are many different types of styli, mice, and pucks. All of them work to varying degrees, so if you are running into trouble, please send an email to the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support).
 
 
-You may want to try the latest [[xf86-input-wacom]] release to see if support for your device has been added.  If you are using a build of the [[linuxwacom]] backports, try the highest release number. The latest release is likely to support more tools.
+You may want to try the latest xf86-input-wacom release to see if support for your device has been added.  If you are using a build of the [[linuxwacom]] backports, try the highest release number. The latest release is likely to support more tools.
 
 Note, tilt is only supported with protocol V tablets, which includes the Intuos series and Cintiq 21UX/20WSX/12WX/21UX2. Any other tablets don't have tilt, no matter if you have the tilt option in your xorg.conf or not.
 
