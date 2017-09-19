@@ -7,13 +7,16 @@ Note that the virtual device created by wdaemon will still be hotplugged by the 
 ### Getting wdaemon ###
 
 The git repository is available at
+<code>
   git://git.code.sf.net/p/linuxwacom/wdaemon
-
+</code>
 wdaemon can be downloaded, built, and installed with the usual
+<pre>
    git clone git://git.code.sf.net/p/linuxwacom/wdaemon
    cd wdaemon
    ./autogen.sh --prefix=/usr
    make && make install
+</pre>
 
 ### Configuration ###
 wdaemon requires configuration of udev and X.Org for proper functioning. 
@@ -66,25 +69,25 @@ As you can see, we use the udev tag assigned by the rules file to disable Ignore
 For finer-grained matching (e.g. on a specific tablet), adjust the MatchProduct line in the first part accordingly. Once adjusted, the X server will hotplug all devices but the matched ones, hence providing both real hotplugging and wdaemon-style hotplugging.
 
 ## HAL configuration ##
-wdaemon ships with a configuration example for HAL configuration (X Servers 1.5 to 1.7). The approach used is the same as for the [[#xorg.conf.d configuration snippets|xorg.conf.d snippet]] above.
+wdaemon ships with a configuration example for HAL configuration (X Servers 1.5 to 1.7). The approach used is the same as for the [[xorg.conf.d snippet|https://github.com/linuxwacom/xf86-input-wacom/wiki/wdaemon/#xorgconfd-configuration-snippets]] above.
 
 See original text at http://linuxwacom.sourceforge.net/wiki/index.php/Wdaemon#HAL_configuration
 
 <pre>
-<?xml version="1.0" encoding="ISO-8859-1"?>
-<deviceinfo version="0.2">
-  <device>
-    <match key="info.category" contains="input">
-      <match key="info.product" contains_outof="Wacom;WALTOP;WACOM">
-         <remove key="input.x11_driver" />
-      </match>
-      <!-- enable wacom driver for all wdaemon devices -->
-      <match key="info.product" contains="wdaemon">
-        <merge key="input.x11_driver" type="string">wacom</merge>
-      </match>
-    </match>
-  </device>
-</deviceinfo>            
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;
+&lt;deviceinfo version=&quot;0.2&quot;&gt;
+  &lt;device&gt;
+    &lt;match key=&quot;info.category&quot; contains=&quot;input&quot;&gt;
+      &lt;match key=&quot;info.product&quot; contains_outof=&quot;Wacom;WALTOP;WACOM&quot;&gt;
+         &lt;remove key=&quot;input.x11_driver&quot; /&gt;
+      &lt;/match&gt;
+      &lt;!-- enable wacom driver for all wdaemon devices --&gt;
+      &lt;match key=&quot;info.product&quot; contains=&quot;wdaemon&quot;&gt;
+        &lt;merge key=&quot;input.x11_driver&quot; type=&quot;string&quot;&gt;wacom&lt;/merge&gt;
+      &lt;/match&gt;
+    &lt;/match&gt;
+  &lt;/device&gt;
+&lt;/deviceinfo&gt;         
 </pre>
 
 Here we rely on wdaemon to prefix all devices names with ''"wdaemon"'' (we can't match on the udev tag with HAL). Again, for finer-grained matching adjust the ''info.product'' line above. Once adjusted, save this file in ''/etc/fdi/hal/policy'' and restart HAL. It is recommended that you check for correct configuration with <code>lshal</code>. If correctly configured, the <code>input.x11_driver</code> is only set to wacom on the wdaemon devices, but not on the physical devices (wdaemon should be running to see this).
@@ -113,13 +116,13 @@ More lines may be added for additional tablets. wdaemon can then be started with
 ### Emulating unknown and new devices ###
 wdaemon can emulate tablets without the physical tablet being present. To do this, wdaemon must know the properties of each device. Information about most tablets is built into wdaemon but newer devices may not be supported. If wdaemon needs to emulate a new device, it must first gather a device description from this device.
 To get such a description, use the ''-x'' flag (for "extract").
-
+<pre>
   wdaemon -x newdevice.desc -p /dev/input/event12
-
+</pre>
 This will save the device description of the device on ''/dev/input/event12'' in the file ''newdevice.desc''. To re-use this description, simply load the device description.
-
+<pre>
   wdaemon -l newdevice.desc -p /dev/input/event12
-
+</pre>
 This command will re-create the device described by the file and link it to the device at ''/dev/input/event12''. This line may also be specified in the configuration file as
   description = path/to/newfile.desc,/dev/input/event12
 
