@@ -229,9 +229,9 @@ In the sample script above the "device names" were used because they don't chang
 Now I want my new shell script configuration to apply even after a restart.  While you can change your settings on the fly using xsetwacom commands in a terminal, because they are runtime commands they only apply during the current session.  So you need to set a xsetwacom script to auto-start.  Create a file and enter the contents of the script you want into it.  Name it .xsetwacom.sh (or whatever you prefer).
 
 Place the script in a file called bin/.xsetwacom.sh in your home directory.  You may need to create the bin directory in /home/yourusername/ first.  Many distributions recommend placing user binaries and scripts in a user /bin directory rather than just in /home/yourusername/.  Make the script executable with:
-
+<pre>
   chmod +x $HOME/bin/.xsetwacom.sh
-
+</pre>
 The . in front of xsetwacom makes it a hidden file.  You don't have to do that although it helps prevent directory clutter.  Then in Gnome go to System > Preferences > Startup Applications (or your distribution's equivalent) and click on Add and for the command write "sh /home/yourusername/bin/.xsetwacom.sh" (without the quotes).
 
 #### Script Survival after a Hotplug ####
@@ -240,7 +240,7 @@ Just as the runtime xsetwacom commands do not survive a restart of the current s
 ### Profiles ###
 A ''Profile'' contains the settings you prefer for an individual program you use your tablet in.  Usually it consists of modifying the pad button assignments but can also involve changing the PressureCurve or Stylus button assignment or whatever else is useful for a given program.  To select different pad button assignments you should become familiar with the keyboard shortcuts available in the program you are interested in.  For e.g. with Gimp look in ''Edit > Keyboard Shortcuts'' or ''Edit > Preferences > Interface > Configure Keyboard Shortcuts''.  For Inkscape it's ''Help > Keys and Mouse reference'' which takes you to the keyboard shortcuts online.  Some of the pad sections above contained possible Gimp and Inkscape button assignments.
 
-So let's write a Gimp profile for a Bamboo tablet.  If you plan on a long or multiple scripts for profiles the following script technique using variable assignment for your "device names" might make them a little easier to write.  Or you could use the vanilla xsetwacom commands like in the [[Sample Runtime Script|Tablet-Configuration-1#Sample Runtime Script]].  Say the stylus and eraser are already set the way you prefer in Gimp by the startup script, so no need to modify them.  Especially since the stylus Button 3 is already set to middle click (2).  Which is the hand (grab) in Gimp.  And right click (3) brings up the Menus which is fine.  Then you assign the four pad buttons and scroll wheel to commands you find useful in Gimp.
+So let's write a Gimp profile for a Bamboo tablet.  If you plan on a long or multiple scripts for profiles the following script technique using variable assignment for your "device names" might make them a little easier to write.  Or you could use the vanilla xsetwacom commands like in the [[Sample Runtime Script|Tablet-Configuration-1#sample runtime-script]].  Say the stylus and eraser are already set the way you prefer in Gimp by the startup script, so no need to modify them.  Especially since the stylus Button 3 is already set to middle click (2).  Which is the hand (grab) in Gimp.  And right click (3) brings up the Menus which is fine.  Then you assign the four pad buttons and scroll wheel to commands you find useful in Gimp.
 <pre>
 #!/bin/bash
 
@@ -289,7 +289,7 @@ xsetwacom set "$PAD" AbsWheelUp "key shift plus"  # Zoom in
 xsetwacom set "$PAD" Button 3 "key F9"  # Toggle view mode
 xsetwacom set "$PAD" Button 4 "key ctrl z"  # Undo
 </pre>
-{{Tip|text=You can also add a notification to your script if your distribution supports libnotify.  For example to install libnotify in Ubuntu <code>sudo apt-get install libnotify-bin</code>; in Fedora <code>su -c "yum install libnotify"</code>.  Then as the last line of the script add <code>notify-send -t 1500 "Gimp Profile Ran"</code>, choosing the appropriate name for the profile.}}
+>>Tip: You can also add a notification to your script if your distribution supports libnotify.  For example to install libnotify in Ubuntu <code>sudo apt-get install libnotify-bin</code>; in Fedora <code>su -c "yum install libnotify"</code>.  Then as the last line of the script add <code>notify-send -t 1500 "Gimp Profile Ran"</code>, choosing the appropriate name for the profile.
 Call it Inkscape_Profile.sh or .Inkscape_Profile.sh then Save and make it executable.
 
 #### Launcher for Profile ####
@@ -299,13 +299,15 @@ It's also a good idea to set up your general or start up configuration script in
 
 ## Static Configuration ##
 ### xorg.conf / xorg.conf.d ###
-{{Warning|reason=Adding or altering any X configuration file runs the risk of breaking X.  Be sure to back up the current working 50-wacom.conf or xorg.conf and be prepared to restore it from the command line when booting into your distribution's Recovery mode.  If you are creating a 52-wacom-options.conf or xorg.conf be sure you know how to rename or remove it from the command line before you do so.  Once the new file is working do not forget to back it up.}}
-{{Tip|text=Settings present in xorg.conf and xorg.conf.d are overridden by [[Tablet Configuration#gnome-settings-daemon|gnome-settings-daemon]]. If you are running Gnome 3, be sure to verify its static configuration is appropriate as well.}}
-Entering ''man wacom'' in a terminal will bring up the Options you can enter into your [[Xorg.conf.d|/etc/X11/xorg.conf.d/52-wacom-options.conf]] or in the [[Configuring X#Manual setup in the xorg.conf|xorg.conf]].
+>Warning: Adding or altering any X configuration file runs the risk of breaking X.  Be sure to back up the current working 50-wacom.conf or xorg.conf and be prepared to restore it from the command line when booting into your distribution's Recovery mode.  If you are creating a 52-wacom-options.conf or xorg.conf be sure you know how to rename or remove it from the command line before you do so.  Once the new file is working do not forget to back it up.
+
+>Tip: Settings present in xorg.conf and xorg.conf.d are overridden by [[gnome-settings-daemon|Tablet-Configuration-1#gnome-settings-daemon]]. If you are running Gnome 3, be sure to verify its static configuration is appropriate as well.
+
+Entering ''man wacom'' in a terminal will bring up the Options you can enter into your [[/etc/X11/xorg.conf.d/52-wacom-options.conf|Xorg.conf.d]] or in the [[xorg.conf|Configuring-X]].
 
 In ''xorg.conf.d'' you may not be able to configure dependent devices, depending on your X server version.  However hot plugging is supported.  To configure your devices you add a 52-wacom-options.conf file to /etc/X11/xorg.conf.d and add the Options to it.  See '''[[Xorg.conf.d]]''' for detailed explanation and examples on how to use it.
 
-In your ''xorg.conf'' you can configure dependent devices but your configuration will likely not last through a hotplug.  Start entering your Options for each input tool below the last Option line you use from the '''[[Configuring X#Static xorg.conf Setup|example xorg.conf]]''' in your xorg.conf.  Unless you use the Nvidia binary video driver you are likely not to have an xorg.conf and would need to create one.  Locate it in /etc/X11 as /etc/X11/xorg.conf.  When you use a xorg.conf remember the "device names" in ''xinput list'' will be stylus, eraser, cursor, touch, and pad, depending on your input tools.
+In your ''xorg.conf'' you can configure dependent devices but your configuration will likely not last through a hotplug.  Start entering your Options for each input tool below the last Option line you use from the [[example xorg.conf|Configuring-X#static-xorgconf-setup]] in your xorg.conf.  Unless you use the Nvidia binary video driver you are likely not to have an xorg.conf and would need to create one.  Locate it in /etc/X11 as /etc/X11/xorg.conf.  When you use a xorg.conf remember the "device names" in ''xinput list'' will be stylus, eraser, cursor, touch, and pad, depending on your input tools.
 
 ### gnome-settings-daemon ###
 The ''gnome-settings-daemon'' is responsible for setting the parameters associated with a Gnome session. Beginning with Gnome 3, the daemon can detect when a tablet is plugged in and configure several settings:
