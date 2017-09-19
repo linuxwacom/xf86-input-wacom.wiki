@@ -51,11 +51,11 @@ These examples provide a fairly general match. Keep them in mind when you write 
 
 ## X servers 1.8 and 1.9 ##
 > Tip: You can find out your X server version by typing <code>Xorg -version</code> in a terminal.}}
-With X servers 1.8 and 1.9, [[xorg.conf.d]] configuration snippets apply only to the [[parent device (stylus)|How_Wacom_tablets_work#Tools]] and not dependent devices like the eraser, cursor, or touch.  In other words you can only set tablet-wide settings.  To configure dependent devices you either have to use [[Configuring_X#Manual setup in the xorg.conf | xorg.conf]] sections or [[xsetwacom]] commands.
+With X servers 1.8 and 1.9, [[xorg.conf.d]] configuration snippets apply only to the [[parent device (stylus)|https://github.com/linuxwacom/xf86-input-wacom/wiki/How-Wacom-tablets-work#stylus]] and not dependent devices like the eraser, cursor, or touch.  In other words you can only set tablet-wide settings.  To configure dependent devices you either have to use [[xorg.conf|Configuring-X]] sections or [[xsetwacom]] commands.
 
 ### Example Configuration ###
 Only one snippet is enough as you cannot configure dependent devices.
-Notice the ''Driver "wacom"'' line is not used (we rely on the distribution-wide configuration). Always pick a suitable ''Identifier''. Identifiers of matching input classes are printed into the Xorg.log and allows you to determine at a glance whether your match lines worked and your Options are being applied.  Identify each input tool's device name with [[xsetwacom|xsetwacom list]].  This will let you determine what keyword(s) will be useful for a match.
+Notice the ''Driver "wacom"'' line is not used (we rely on the distribution-wide configuration). Always pick a suitable ''Identifier''. Identifiers of matching input classes are printed into the Xorg.log and allows you to determine at a glance whether your match lines worked and your Options are being applied.  Identify each input tool's device name with [[xsetwacom list|xsetwacom]].  This will let you determine what keyword(s) will be useful for a match.
 
 >Tip: Bamboo Pen & Touch tablets and USB tablet PCs are exported as two separate kernel devices and can be configured independently.  See [[USB Tablets with Touch]].
 <pre>
@@ -81,7 +81,7 @@ EndSection
 With ''X server 1.10'' you can configure dependent devices.  In other words you are able to set each input tool up in its own snippet like a section in the xorg.conf.  The advantage is that these settings will be reapplied to each device when the device is plugged in at run-time.
 
 ### Example Dependent Device Static Configuration ###
-Identify each input tool's device name with [[xsetwacom|xsetwacom list]]. We
+Identify each input tool's device name with [[xsetwacom list|xsetwacom]]. We
 use the '''MatchDriver''' tag here to simplify device selection. This way, we rely on the distribution-wide match tags to apply the right driver to our device and then only match on those devices that have the wacom driver applied to them.  However because the xf86-input-wacom driver appends the input tool type after the server has made the MatchProduct match we can not use the same match method for the parent device (stylus).  Instead stylus (tablet wide) options must be applied to the appropriate snippet in the 50-wacom.conf file or a match similar to that used in the 52-wacom-options.conf file as shown below.
 <pre>
 Section "InputClass"
@@ -132,6 +132,6 @@ EndSection
 </pre>
 You would only use the snippets corresponding to the input tools you have, of course.  Clearly if you are plugging in two or more tablets they will have the same Option settings and more specific matches may be required.
 
-Also notice in static configuration files pad Buttons may only be assigned integer values as described in ''man wacom''.  To set key strokes to pad Buttons xsetwacom runtime commands must be used as shown in [[Tablet Configuration]].  The use of the "0" value to turn off a button is demonstrated.
+Also notice in static configuration files pad Buttons may only be assigned integer values as described in ''man wacom''.  To set key strokes to pad Buttons xsetwacom runtime commands must be used as shown in [[Tablet-Configuration-0]].  The use of the "0" value to turn off a button is demonstrated.
 
 It is anticipated that X server 1.11 will allow negative matches.  That will permit matching of the parent device.
