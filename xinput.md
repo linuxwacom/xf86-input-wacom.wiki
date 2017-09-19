@@ -1,9 +1,7 @@
-<!--- NOTE TO EDITORS: This page makes use of the noinclude tag and is included from multiple other pages. When editing, ensure that the content outside the tags is appropriate as a short summary --->
-<noinclude>
-The [http://cgit.freedesktop.org/xorg/app/xinput xinput] commandline tool is the most important tool to get information about X input devices and their properties. This page describes the most common usage patterns for xinput.
+
+The [xinput](http://cgit.freedesktop.org/xorg/app/xinput) commandline tool is the most important tool to get information about X input devices and their properties. This page describes the most common usage patterns for xinput.
 
 # Listing devices #
-</noinclude>
 
 The xinput parameter ''list'' will list all currently available devices and their device name. Use this to find the device name and device ID of your device. Below you can see the example output on a machine with a Intuos4 tablet attached:
 <pre>
