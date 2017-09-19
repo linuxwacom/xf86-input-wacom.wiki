@@ -1,7 +1,7 @@
 
 This page shows you how to assemble a runtime or static configuration for a specific tablet or tablet PC model.  Additionally it demonstrates how to create profiles for various applications.
 
-Currently [[xf86-input-wacom]] has both a GNOME and a KDE configuration GUI, see [[External applications#Graphical Configuration Tools|Graphical Configuration Tools]].  ''If you know of another configuration GUI please notify us of it.''  The GUI appropriate to your Desktop may satisfy all of your configuration needs.
+Currently xf86-input-wacom has both a GNOME and a KDE configuration GUI, see [[Graphical Configuration Tools|External-Applications#graphical-configuration-tools]].  ''If you know of another configuration GUI please notify us of it.''  The GUI appropriate to your Desktop may satisfy all of your configuration needs.
 
 This HOWTO should help for configuration requirements beyond the current GUIs feature set or to delve into the nuts and bolts of the configuration options offered by xf86-input-wacom.  First runtime xsetwacom commands, scripts, and profiles are explored.  And then static options for the xorg.conf.d and xorg.conf are briefly discussed.
 
@@ -10,13 +10,13 @@ The legacy linuxwacom package included '''wacomcpl''' as a tablet configuration 
 The linuxwacom project welcomes additions to its mediawiki so please join in if you have contributions.
 
 ## Runtime (xsetwacom) Configuration ##
-A ''xsetwacom set'' command assigns a specified value to a parameter during runtime.  The ''xsetwacom get'' command returns the current value the parameter is ''set'' to.
-{{:Xsetwacom}}
-{{Warning|reason=With the advent of [https://sourceforge.net/projects/linuxwacom/files/xf86-input-wacom/ xf86-input-wacom-10.11] many of the xsetwacom parameter names have changed.  See [[Xsetwacom#Table of New Parameter Names|Table of New Parameter Names]].  Be aware that the xsetwacom interface may change without notice.}}
+An <code>xsetwacom set</code> command assigns a specified value to a parameter during runtime.  The <code>xsetwacom get</code> command returns the current value the parameter is ''set'' to.
+
+>Warning: With the advent of xf86-input-wacom-10.11 many of the xsetwacom parameter names have changed.  See [[Table of New Parameter Names|xsetwacom#table-of-new-parameter-names]].  Be aware that the xsetwacom interface may change without notice.
 To help with the new parameter names transition a table was added to the code.  Now when using an old parameter name in a ''get'' or ''set'' command in a terminal the response will include the new parameter name.
 
 ### Stylus, Eraser, Cursor, Touch ###
-The various sections below demonstrate most of the valid ''xsetwacom set'' command parameters that apply to a given input tool.  The values shown are the defaults.  Find the relevant "device name" by entering ''[[xinput]] list'' in a console.
+The various sections below demonstrate most of the valid <code>xsetwacom set</code> command parameters that apply to a given input tool.  The values shown are the defaults.  Find the relevant "device name" by entering <code>[[xinput]] list</code> in a console.
 
 ''Stylus'' section
 <pre>
@@ -87,7 +87,7 @@ The sections below demonstrate a sample of the various tablets with tablet butto
 
 #### Bamboo Pen & Touch ####
 The following button values or assignments are the defaults.
-{{Tip|text=Bamboo P & Ts if ''Button 4'' is not working change it to ''Button 8''.  The issue is because Xinput reserves buttons 4, 5, 6, and 7 for vertical and horizontal scrolling.}}
+>Tip: Bamboo P & Ts if ''Button 4'' is not working change it to ''Button 8''.  The issue is because Xinput reserves buttons 4, 5, 6, and 7 for vertical and horizontal scrolling.}}
 <pre>
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 1 1
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 2 2
@@ -150,7 +150,7 @@ Button 8 "key F12"  # Layers Dialog
 </pre>
 
 #### Intuos4 ####
-{{Tip|text=Similar to the Bamboo P & Ts above, with the 2.6.32 kernel, key mapping for the Intuos4 buttons may be 1 2 3 8 9 10 11 12 13.  Again the issue is due to Xinput button mapping reserving 4, 5, 6, and 7 as described above.}}
+>Tip: Similar to the Bamboo P & Ts above, with the 2.6.32 kernel, key mapping for the Intuos4 buttons may be 1 2 3 8 9 10 11 12 13.  Again the issue is due to Xinput button mapping reserving 4, 5, 6, and 7 as described above.
 <pre>
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 2 "key ctrl"
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 3 "key alt"
@@ -197,9 +197,9 @@ xsetwacom set "Wacom Cintiq 21UX2 pad" Button 16 "key ctrl z"  # Undo in Gimp
 </pre>
 
 ### Sample Runtime Script ###
-Now say I have a Bamboo Pen and Touch tablet and I want to write a runtime script for it.  I want to change the PressureCurve for the stylus and eraser, using a softer one for the stylus and a firmer one for the eraser.  Also I have the GTK CPU utilization bug in Gimp so I want to adjust RawSample up to decrease the lag between where the stylus tip is and when the line is drawn in Gimp.  On top of all  that I noticed the stylus wasn't quite reaching the top and left screen edges so after [[Calibration|calibrating]] I have some new tablet area values I want to use.  I'm a pretty quick double tapper who drinks a little too much caffeine and I want to decrease my TapTime a little.  250 msec is an eternity!  Plus I want my scrolling a little more sensitive.  And I want my pad (tablet buttons) to have the default Windows XP setup, just because.
+Now say I have a Bamboo Pen and Touch tablet and I want to write a runtime script for it.  I want to change the PressureCurve for the stylus and eraser, using a softer one for the stylus and a firmer one for the eraser.  Also I have the GTK CPU utilization bug in Gimp so I want to adjust RawSample up to decrease the lag between where the stylus tip is and when the line is drawn in Gimp.  On top of all  that I noticed the stylus wasn't quite reaching the top and left screen edges so after [[calibrating|Calibration]] I have some new tablet area values I want to use.  I'm a pretty quick double tapper who drinks a little too much caffeine and I want to decrease my TapTime a little.  250 msec is an eternity!  Plus I want my scrolling a little more sensitive.  And I want my pad (tablet buttons) to have the default Windows XP setup, just because.
 
-I need to obtain my "device names" by running the [[xinput|xinput  list]] command in a terminal.  Now I can proceed to assemble the following shell script.
+I need to obtain my "device names" by running the [[xinput list|xinput]] command in a terminal.  Now I can proceed to assemble the following shell script.
 <pre>
 #!/bin/sh
 
@@ -235,12 +235,12 @@ Place the script in a file called bin/.xsetwacom.sh in your home directory.  You
 The . in front of xsetwacom makes it a hidden file.  You don't have to do that although it helps prevent directory clutter.  Then in Gnome go to System > Preferences > Startup Applications (or your distribution's equivalent) and click on Add and for the command write "sh /home/yourusername/bin/.xsetwacom.sh" (without the quotes).
 
 #### Script Survival after a Hotplug ####
-Just as the runtime xsetwacom commands do not survive a restart of the current session they will not apply after a hotplug event either.  You could simply rerun the script after the hotplug or you can use another solution such as [[Wdaemon]].  The wdaemon tar is available on the [[Downloads]] page.
+Just as the runtime xsetwacom commands do not survive a restart of the current session they will not apply after a hotplug event either.  You could simply rerun the script after the hotplug or you can use another solution such as [[Wdaemon]].  The wdaemon tar is available on the [Legacy Downloads](http://linuxwacom.sourceforge.net/wiki/index.php/Downloads) page.
 
 ### Profiles ###
 A ''Profile'' contains the settings you prefer for an individual program you use your tablet in.  Usually it consists of modifying the pad button assignments but can also involve changing the PressureCurve or Stylus button assignment or whatever else is useful for a given program.  To select different pad button assignments you should become familiar with the keyboard shortcuts available in the program you are interested in.  For e.g. with Gimp look in ''Edit > Keyboard Shortcuts'' or ''Edit > Preferences > Interface > Configure Keyboard Shortcuts''.  For Inkscape it's ''Help > Keys and Mouse reference'' which takes you to the keyboard shortcuts online.  Some of the pad sections above contained possible Gimp and Inkscape button assignments.
 
-So let's write a Gimp profile for a Bamboo tablet.  If you plan on a long or multiple scripts for profiles the following script technique using variable assignment for your "device names" might make them a little easier to write.  Or you could use the vanilla xsetwacom commands like in the [[#Sample Runtime Script|Sample Runtime Script]].  Say the stylus and eraser are already set the way you prefer in Gimp by the startup script, so no need to modify them.  Especially since the stylus Button 3 is already set to middle click (2).  Which is the hand (grab) in Gimp.  And right click (3) brings up the Menus which is fine.  Then you assign the four pad buttons and scroll wheel to commands you find useful in Gimp.
+So let's write a Gimp profile for a Bamboo tablet.  If you plan on a long or multiple scripts for profiles the following script technique using variable assignment for your "device names" might make them a little easier to write.  Or you could use the vanilla xsetwacom commands like in the [[Sample Runtime Script|Tablet-Configuration-1#Sample Runtime Script]].  Say the stylus and eraser are already set the way you prefer in Gimp by the startup script, so no need to modify them.  Especially since the stylus Button 3 is already set to middle click (2).  Which is the hand (grab) in Gimp.  And right click (3) brings up the Menus which is fine.  Then you assign the four pad buttons and scroll wheel to commands you find useful in Gimp.
 <pre>
 #!/bin/bash
 
