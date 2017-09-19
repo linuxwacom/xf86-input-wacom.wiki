@@ -1,19 +1,19 @@
 Page last updated May 2011
 
 This page describes static device configuration through [[xorg.conf.d]]
-snippets. Such a configuration applies applies to hotplugged devices, as opposed to static configuration in the [[Configuring_X#Manual setup in the xorg.conf|xorg.conf]] or runtime configuration with [[xsetwacom]].  
+snippets. Such a configuration applies applies to hotplugged devices, as opposed to static configuration in the [[xorg.conf|Configuring-X]] or runtime configuration with [[xsetwacom]].  
 >Tip: xorg.conf.d snippets are available since X server 1.8
 
 The X server scans several directories for ''.conf'' files on startup:
 * ''/usr/share/X11/xorg.conf.d''
 ** Files here are the shipped by the distribution and may be overwritten at update time. It is not recommended to place any user-specific configuration files here.
-{{Tip|text=The directories are distribution specific and may vary slightly. Check your Xorg.log for confirmation}}
+>Tip: The directories are distribution specific and may vary slightly. Check your Xorg.log for confirmation
 * ''/etc/X11/xorg.conf.d''
 ** Files here are user-specific configurations. If there is no user-specific configuration, this directory may not exists - simply create it and store your configurations here.
 ** Files here are read '''after''' the distribution-specific patches, so user-specific configuration always overrides the default configurations.
 
 We will create a new file in /etc/X11/xorg.conf.d called 52-wacom-options.conf to add configuration Options to it.  Numbering it 52 ensures it will be run after the 50-wacom.conf in /usr/share/X11/xorg.conf.d/.
-{{Tip|text=Only filenames with the extension .conf are read by the X server.}}
+>Tip: Only filenames with the extension .conf are read by the X server.
 
 More than one configuration snippet may apply to any device. 
 Configuration settings are merged, but if the same setting is specified multiple times, only the last one is used. Usually, your distribution ships with a number of ''.conf'' files that will pick the right driver for your device. Thus, if you want to configure a particular device through [[xorg.conf.d]] snippets, you can usually skip the driver assignment - it's already done for you.
@@ -51,13 +51,13 @@ These examples provide a fairly general match. Keep them in mind when you write 
 
 ## X servers 1.8 and 1.9 ##
 > Tip: You can find out your X server version by typing <code>Xorg -version</code> in a terminal.}}
-With X servers 1.8 and 1.9, [[xorg.conf.d]] configuration snippets apply only to the [[How_Wacom_tablets_work#Tools | parent device (stylus)]] and not dependent devices like the eraser, cursor, or touch.  In other words you can only set tablet-wide settings.  To configure dependent devices you either have to use [[Configuring_X#Manual setup in the xorg.conf | xorg.conf]] sections or [[xsetwacom]] commands.
+With X servers 1.8 and 1.9, [[xorg.conf.d]] configuration snippets apply only to the [[parent device (stylus)|How_Wacom_tablets_work#Tools]] and not dependent devices like the eraser, cursor, or touch.  In other words you can only set tablet-wide settings.  To configure dependent devices you either have to use [[Configuring_X#Manual setup in the xorg.conf | xorg.conf]] sections or [[xsetwacom]] commands.
 
 ### Example Configuration ###
 Only one snippet is enough as you cannot configure dependent devices.
 Notice the ''Driver "wacom"'' line is not used (we rely on the distribution-wide configuration). Always pick a suitable ''Identifier''. Identifiers of matching input classes are printed into the Xorg.log and allows you to determine at a glance whether your match lines worked and your Options are being applied.  Identify each input tool's device name with [[xsetwacom|xsetwacom list]].  This will let you determine what keyword(s) will be useful for a match.
 
-{{Tip|text=Bamboo Pen & Touch tablets and USB tablet PCs are exported as two separate kernel devices and can be configured independently.  See [[USB Tablets with Touch]].}}
+>Tip: Bamboo Pen & Touch tablets and USB tablet PCs are exported as two separate kernel devices and can be configured independently.  See [[USB Tablets with Touch]].
 <pre>
 Section "InputClass"
 	Identifier "Wacom Bamboo Presscurve and Area configurations"
