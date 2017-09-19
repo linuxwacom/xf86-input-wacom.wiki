@@ -1,11 +1,7 @@
-
-<!--- NOTE TO EDITORS: This page makes use of the noinclude tag and is included from multiple other pages. When editing, ensure that the content outside the tags is appropriate as a short summary --->
-<noinclude>
-
-xsetwacom is a commandline utility to change wacom driver settings at runtime. This includes direct settings of driver properties but also several 'indirect' settings (i.e. the xsetwacom command does not relate directly to a single property). For a detailed description of xsetwacom's commands and options, please refer to the man page. Also see [[Tablet Configuration|Tablet Configuration]] for examples of how to use xsetwacom. This page provides a general overview and describes some of the [[#xsetwacom Command Parameter Usage|quirks]] you may encounter.
+xsetwacom is a commandline utility to change wacom driver settings at runtime. This includes direct settings of driver properties but also several 'indirect' settings (i.e. the xsetwacom command does not relate directly to a single property). For a detailed description of xsetwacom's commands and options, please refer to the man page. Also see [[Tablet Configuration|Tablet-Configuration-0]] for examples of how to use xsetwacom. This page provides a general overview and describes some of the [[quirks|https://github.com/linuxwacom/xf86-input-wacom/wiki/xsetwacom/#xsetwacom-command-parameter-usage]] you may encounter.
 
 '''Any setting changed by xsetwacom will be reset to default''' (or a
-[[Configuring X|statically configured setting]]) whenever the device is
+[[statically configured setting|Configuring-X]]) whenever the device is
 unplugged, disabled or the X Server is restarted.
 
 > Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning. See also [[Table of new parameter names | xsetwacom#table-of-new-parameter-names ]]
@@ -24,15 +20,15 @@ Wacom Intuos4 6x9 stylus        	id: 15	type: STYLUS
 </pre>
 On the left is the device name, used as parameter in all other xsetwacom commands. The device ID and device type is provided as well.
 
-</noinclude>
 The usual invocation to get a parameter is:
+<pre>
   xsetwacom get "Wacom Intuos4 6x9 stylus" Button 1
-
+</pre>
 Replace the device name with the one applicable in your case. This will print the current value of the parameter, in this case the current mapping for button 1.
   xsetwacom set "Wacom Intuos4 6x9 stylus" Button 1 3
 sets the button 1 to logical button 3 - a right click. Note that parameters are per-tool and you will need to set the parameter for each tool if you want them to apply tablet-wide.
 <noinclude>
-> Tip: The above example uses notation from version 0.10.11 and later. See [[#Table of New Parameter Names|Table of New Parameter Names]]
+> Tip: The above example uses notation from version 0.10.11 and later. See [[Table of new parameter names | xsetwacom#table-of-new-parameter-names ]]
 </noinclude>
 
 Finally, to get a list of parameters just type
@@ -47,7 +43,7 @@ The wacom driver does not support multi-monitor setups directly - handling of su
 
 The MapToOutput parameter maps the wacom tablet to a specific screen. MapToOutput takes an output name as parameter and then adjusts the coordinate transformation matrix to the screen size of that output. The monitor names can be obtained with the xrandr tool (e.g. VGA1). 
 
-See [[Dual and Multi-Monitor Set Up#MapToOutput|MapToOutput]] for more detail.  If you use the NVIDIA binary driver or are running an earlier version of xf86-input-wacom, you can manually calculate the matrix and set the property with the ''xinput'' tool.  See [[Dual and Multi-Monitor Set Up#Coordinate Transformation Matrix|Coordinate Transformation Matrix]].
+See [[MapToOutput|https://github.com/linuxwacom/xf86-input-wacom/wiki/Dual-and-Multi-Monitor-Set-Up#maptooutput]] for more detail.  If you use the NVIDIA binary driver or are running an earlier version of xf86-input-wacom, you can manually calculate the matrix and set the property with the ''xinput'' tool.  See [[Coordinate Transformation Matrix|https://github.com/linuxwacom/xf86-input-wacom/wiki/Dual-and-Multi-Monitor-Set-Up#coordinate-transformation-matrix]].
 
 ## Mode ##
 The ''Mode'' parameter sets the device mode as either ''Relative'', the default for cursor (the Wacom tablet mouse) and tablet touch or ''Absolute'', the default for the stylus, eraser, and tablet PC touch.  ''Relative Mode'' means pointer tracking for the device will  function like a mouse, whereas ''Absolute Mode'' means the pointer corresponds to the device's actual position on the tablet or tablet PC screen.  An example of the command would be:
@@ -57,7 +53,7 @@ The ''Mode'' parameter sets the device mode as either ''Relative'', the default 
 Note that using the ''Mode'' parameter in an xsetwacom command will prevent you from pulling a ''Guideline'' in Gimp with your mouse due to a long standing GTK bug.
 
 ## PressureCurve ##
-The ''PressureCurve'' parameter used by xsetwacom is a [http://en.wikipedia.org/wiki/B%C3%A9zier_curve Bezier curve] of third order or a Bezier Cubic Spline.  So it is a cubic equation with four points, composed of two endpoints or anchor points (0,0 & 100,100) and two control points (x1,y1 & x2,y2) that define the curve's shape.  What that all means is [[xf86-input-wacom]]'s X driver offers you superb control over your stylus and eraser's feel.
+The ''PressureCurve'' parameter used by xsetwacom is a [http://en.wikipedia.org/wiki/B%C3%A9zier_curve Bezier curve] of third order or a Bezier Cubic Spline.  So it is a cubic equation with four points, composed of two endpoints or anchor points (0,0 & 100,100) and two control points (x1,y1 & x2,y2) that define the curve's shape.  What that all means is xf86-input-wacom's X driver offers you superb control over your stylus and eraser's feel.
 
 With the default curve the two control points have the same values as the anchor points,
 
@@ -73,11 +69,11 @@ which means it is linear, i.e. reflecting the tablet's designed pressure respons
 </pre>
 You can also combine changes to the inner and outer pairs simultaneously (altering the control points relative to each other) to achieve the feel you prefer with your stylus and eraser.
 
-A graphical javascript demo is available [http://linuxwacom.sourceforge.net/misc/bezier.html here].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in [[xf86-input-wacom]] must have all four values between 0 and 100.
+A graphical javascript demo is available [http://linuxwacom.sourceforge.net/misc/bezier.html here].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in xf86-input-wacom must have all four values between 0 and 100.
 
 ## Rotate ##
 > Tip: Prior to xf86-input-wacom-0.11.0 rotation was tool-specific. If you rotated the stylus tool, the eraser tool and all others still had the original rotation. To rotate the complete tablet with older versions of xf86-input-wacom, rotate all tools.
-The wacom driver supports rotation by 90 degree angles. The ''Rotate'' parameter can be applied at runtime with xsetwacom or statically (through the [[Configuring X|configuration files]]).  The four valid settings are:
+The wacom driver supports rotation by 90 degree angles. The ''Rotate'' parameter can be applied at runtime with xsetwacom or statically (through the [[configuration files|Configuring-X]]).  The four valid settings are:
 
 * '''none''': the tablet is not rotated in software and uses its natural rotation.
 * '''half''': the tablet is rotated by 180 degrees (upside-down)
