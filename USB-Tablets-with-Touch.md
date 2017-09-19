@@ -1,7 +1,7 @@
      
 
 USB tablets with touch include USB tablet PCs and the Bamboo Pen & Touch series of tablets. Because their stylus/eraser & touch or touch/pad are exported as two separate kernel devices they have some idiosyncrasies we'll explore briefly. BambooPT examples will be shown because except for the pad (tablet buttons) they also apply to a USB tablet PC. 
-See also [[Touch Arbitration]] in the kernel driver wiki.
+See also [Touch Arbitration](https://github.com/linuxwacom/input-wacom/wiki/Touch-Arbitration-for-USB-Tablets) in the kernel driver wiki.
 
 ### X servers 1.8 & 1.9 ###
 Usually only one snippet is enough as you cannot configure dependent devices.  The USB devices with touch appear to be an exception, but that's only because their touch is a separate device.
@@ -94,7 +94,7 @@ EndSection
 </pre>
 
 ### xorg.conf ###
-See [[Configuring X#Static xorg.conf Setup|Static xorg.conf Setup]] for further explanation.
+See [[Static xorg.conf Setup|Configuring-X#static-xorgconf-setup]] for further explanation.
 <pre>
 Section "InputDevice"
   Driver        "wacom"
@@ -141,7 +141,7 @@ EndSection
 Notice the BambooPT pad requires the /dev/input/wacom-touch symlink as it is a dependent device of the parent device touch.
 
 ### Profiles for USB Touch ###
-A ''Profile'' contains the settings you prefer for a specific program.  See [[Tablet Configuration#Profiles|Profiles]] for more detail.  Let's write a Gimp profile for a Bamboo Pen and Touch tablet to explore the differences.  Because the Bamboo P&T is seen by the system as 2 devices, stylus/eraser & touch/pad, it needs two DEVICE variables unlike the Bamboo script in ''Profiles''.  Or you could use vanilla xsetwacom commands as in the [[Tablet Configuration#Sample Runtime Script|Sample Runtime Script]].  Here you want to turn touch off, because you don't want it on in Gimp and it also frees up a precious button.
+A ''Profile'' contains the settings you prefer for a specific program.  See [[Profiles|https://github.com/linuxwacom/xf86-input-wacom/wiki/Tablet-Configuration-1#profiles]] for more detail.  Let's write a Gimp profile for a Bamboo Pen and Touch tablet to explore the differences.  Because the Bamboo P&T is seen by the system as 2 devices, stylus/eraser & touch/pad, it needs two DEVICE variables unlike the Bamboo script in ''Profiles''.  Or you could use vanilla xsetwacom commands as in the [[Sample Runtime Script|https://github.com/linuxwacom/xf86-input-wacom/wiki/Tablet-Configuration-1#sample-runtime-script]].  Here you want to turn touch off, because you don't want it on in Gimp and it also frees up a precious button.
 <pre>
 #!/bin/bash
 
