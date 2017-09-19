@@ -4,15 +4,15 @@ This page is for Brand & model specific configuration issues & tips.
 
 The linuxwacom project welcomes additions to its mediawiki so please join in if you have contributions.
 
-Currently [[xf86-input-wacom]] does not have a configuration gui like linuxwacom's Wacom Control Panel (wacomcpl).  However since '''wacomcpl''' stored its settings as a [[xsetwacom]] script in '''.xinitrc''' we can at least duplicate the .xinitrc, calling it say '''.xsetwacom.sh'''.  Below is a set of sample scripts for various tablet pc's.  '''These are a temporary hack''' while we wait on a replacement for wacomcpl, see [[External applications#Graphical Configuration Tools|Graphical Configuration Tools]].
+Currently xf86-input-wacom does not have a configuration gui like linuxwacom's Wacom Control Panel (wacomcpl).  However since '''wacomcpl''' stored its settings as a [[xsetwacom]] script in '''.xinitrc''' we can at least duplicate the .xinitrc, calling it say '''.xsetwacom.sh'''.  Below is a set of sample scripts for various tablet pc's.  '''These are a temporary hack''' while we wait on a replacement for wacomcpl, see [[Graphical Configuration Tools|External-Applications#graphical-configuration-tools]].
 
 If yours is not among them noticed there is a high degree of overlap.  They're all Wacom tablet pc's after all.  So it should be relatively straight forward to assemble one for your tablet pc.  While doing things this way may seem a little strange at first you'll find yourself quickly adapting.  And this allows you some of the finer control over your tablet's features wacomcpl gave you.
 
 '''Note''' While these xsetwacom commands were working as of 2-1-11 be aware that the xsetwacom interface may change without notice.  If this happens feel free to update and correct this LWP mediawiki page.
 
 If a xsetwacom command stops working your friend is the get command.
-{{:Xsetwacom}}
-{{Warning|reason=With the advent of [https://sourceforge.net/projects/linuxwacom/files/xf86-input-wacom/ xf86-input-wacom-10.11] many of the xsetwacom parameter names have changed.  See [[Xsetwacom#Table of New Parameter Names|Table of New Parameter Names]]}}
+
+>Warning: With the advent of [https://sourceforge.net/projects/linuxwacom/files/xf86-input-wacom/ xf86-input-wacom-10.11] many of the xsetwacom parameter names have changed.  See [[Table of New Parameter Names|xsetwacom#table-of-new-parameter-names]]
 
 ## Installing the Script ##
 While you can change your settings on the fly using xsetwacom commands in a terminal they only apply during the current session.  So you need to set it up to auto-start.  Create a file and copy & paste the contents of the script you want into it.  Rename it .xsetwacom.sh (or whatever you want) and place it in your home directory. Remember it will be a hidden file because of the . in front. To enable the xsetwacom commands in the .xsetwacom.sh file to apply to Xserver through a reboot you enter in a terminal.
