@@ -5,7 +5,7 @@ Wacom tablets are available in serial and USB configurations. They are also sold
 # Tablet types #
 ## Serial Tablets ##
 
-When a Wacom serial tablet is connected to a serial port, software can interact with it directly by opening the appropriate device, usually /dev/ttyS0. The [[xf86-input-wacom|Wacom X driver]] does precisely this, and all stylus movements are converted into X input events for programs like the Gimp to turn into fluid brush strokes.
+When a Wacom serial tablet is connected to a serial port, software can interact with it directly by opening the appropriate device, usually /dev/ttyS0. The xf86-input-wacom Wacom X driver does precisely this, and all stylus movements are converted into X input events for programs like the Gimp to turn into fluid brush strokes.
 
 Wacom tablets are capable of handling a number of different data protocols, and the Linux Wacom Project code currently utilitizes two, Wacom Protocol IV and Protocol V. Each operates with a fixed-sized packet, the length of which depends on the model and ROM version.
 
@@ -13,7 +13,7 @@ When the serial tablet is reset, it defaults to a standard baud rate, often 3840
 
 Once configured, the tablet streams data back to the application as tools are brought into and out of proximity, are pressed against the tablet surface, or are tilted or inverted.
 
-If you have trouble with your serial tablet you can try some of the suggestions found in the [[Serial Help]] page.
+If you have trouble with your serial tablet you can try some of the suggestions found in the [Serial Help](http://linuxwacom.sourceforge.net/wiki/index.php/Serial_Help) page.
 
 ## USB Tablets ##
 
@@ -21,22 +21,22 @@ Initially at least, the USB Wacom tablet is an HID compliant device, and when fi
 
 The first thing that the driver does is register itself with the USB subsystem and wait for work to do. When the user plugs the device in, or the device is first detected, the USB subsystem shops the vendor and device identifier around, checking it against different drivers. The wacom driver takes responsibility for the tablet and then notifies the event system that it will be providing data. It then asks the tablet to switch from HID-compliant mode to "mode 2", a wacom-specific protocol which allows for values like pressure, Z rotation, and tilt. As information arrives, the wacom driver dutifully converts the data into real-world values and hands it on to the event system.
 
-From here, any usermode application can get access to the event data by opening /dev/input/event0. A stream of events including mouse movements, clicks, and proximity updates can be read from the device. Similar to the serial case, the [[xf86-input-wacom|Wacom X driver]] has the ability to read this device, and performs filtering on the data before converting the Linux input events into X input events.
+From here, any usermode application can get access to the event data by opening /dev/input/event0. A stream of events including mouse movements, clicks, and proximity updates can be read from the device. Similar to the serial case, the xf86-input-wacom X driver has the ability to read this device, and performs filtering on the data before converting the Linux input events into X input events.
 
 By breaking the responsibility for the data into three distinct levels, the kernel code remains simple and robust, the applications generalized, and the fancy features commonly accessible to all GUI applications in the X window system itself. This document walks down the entire data path from the USB kernel driver to the gimp application.
 
 ## Embedded Devices - Tablet PC with Wacom Digitizer ##
 
-Refer to the [[Tablet PC]] page for detail.
+Refer to the [[Tablet PC]] page for detail. (Link never created)
 
 # Tools #
 All device types expose only a single kernel device to the
-[[xf86-input-wacom|X driver]]. That driver splits the data coming from this
+xf86-input-wacom X driver. That driver splits the data coming from this
 kernel device into multiple X devices or ''tools''. X applications such as the [http://www.gimp.org GIMP] can then detect which
 tool an event is coming from, assign different settings to different tools,
 etc.
 
-Usually, the first device that is initialised is the [[#Stylus | stylus]]. This device is also referred to as the ''parent device'', with all other devices being referred to as ''dependent devices''.
+Usually, the first device that is initialised is the [[stylus | How-Wacom-tablets-work#Stylus ]]. This device is also referred to as the ''parent device'', with all other devices being referred to as ''dependent devices''.
 
 ## Stylus ##
 This is the default tool all wacom tablets have. It is the tip of the physical
