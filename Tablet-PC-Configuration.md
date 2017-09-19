@@ -24,12 +24,12 @@ Or you could right click on the file and in Properties, in the Permission tab, c
 Once the script is executable you can double click on it to apply it's settings or reboot to check the auto-start set up.
 
 ## The Sample Xsetwacom Scripts ##
-{{Warning|reason=These scripts below have not been reviewed by our developers and should be used with care}}
+>Warning: These scripts below have not been reviewed by our developers and should be used with care
 
-{{Unclear|reason=
+>Unclear:
 * They need to be reviewed by the developers to fix up the coding
 * And why can't we make those values defaults upstream?
-}}
+
 The following scripts were authored by Favux.  Where co-developed with others they are cited in the relevant script.  All or almost all of the values are the defaults with the default stated and the appropriate range given.  The scripts are intended to provide you with a framework to configure your settings in a text file rather than at the command line, with similar results to what the wacomcpl gui would have produced.
 
 In the example scripts below both "device name" and ID # are used. Be sure to check for yours using 'xinput  list' (without the quotes) in a terminal and use them. When you use a xorg.conf the "device names" will be stylus, eraser, touch, and pad. If you are hot plugging other devices into your tablet pc be sure to use "device name" as the ID # can change.
