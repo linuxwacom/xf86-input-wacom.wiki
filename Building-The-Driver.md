@@ -22,6 +22,8 @@ The easiest (and recomended) way to get support for Wacom hardware is to install
 ||
 
 ## Building from Source ##
+> See also: [[Dependencies|Dependencies]]
+
 > Tip:Developers cloning from git will want to also install the 'git', 'automake', and 'autoconf' packages. Our repository may be cloned by running <code>git clone git://git.code.sf.net/p/linuxwacom/xf86-input-wacom</code> and prepared for building by running <code>./autogen.sh</code>
 
 There is also the option of building and installing the driver from source. Before doing so, you'll need to install a number of build dependencies. Use the appropriate command below.
