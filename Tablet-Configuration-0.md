@@ -56,10 +56,10 @@ fi
 
 Place the script in a file called ''bin/toggle-touch.sh'' in your home directory. Make the script executable with ''chmod +x $HOME/bin/toggle-touch.sh''. By binding a tablet button to execute the script (likely through your window manager) you can easily toggle touch on and off.
 
-### Intuos4 LED and OLED ###
-Eduard Hasenleithner's patch set for LED and OLED support [Input: wacom - add Intuos4 LED and OLED control](https://github.com/dtor/input/commit/5d7e7d479856f23eebc272128905a7ecada367fb)  has been accepted into the 3.2 kernel.  Binary sysfs attributes are used to provide manipulation of the LEDs and OLEDs.  Also posted on linuxwacom-devel is a [backport for earlier kernels](http://sourceforge.net/mailarchive/forum.php?thread_name=CAF8JNhLzLkFfc6fnORxnZ_V-T4UUKbTr0SsU8AyqxWpS4DNAsQ%40mail.gmail.com&forum_name=linuxwacom-devel) (link needs to be updated to point at github) which has been committed to the [input-wacom](https://github.com/linuxwacom/input-wacom) git repository. He has begun work implementing support for the new sysfs "wacom_led" attribute group through xf86-input-wacom's [[xsetwacom]].
-
-Impatient users have already applied the patch set and compiled their own custom wacom.ko.  They report they can choose which one of the 4 small LEDs to light up, make the intensity of the LED change when the stylus is touching the tablet, and send images to the OLEDs.
-
 ### DTU-1141 ###
 The DTU-1141 relies on both the [Wacom Kernel Driver](http://linuxwacom.sourceforge.net/wiki/index.php/Input-wacom)  and [Display Link's Linux software package](http://www.displaylink.com/downloads/ubuntu.php ). Directions for installing DisplayLink's package are available at DisplayLink's site. DisplayLink has prepared their package to be compatible with Ubuntu 14.04.2 LTS. We have verified that the DTU-1141 works as both a second display and a standalone monitor with an up to date [Ubuntu 14.04.02](http://old-releases.ubuntu.com/releases/) . 
+
+### Intuos4 LED and OLED ###
+Eduard Hasenleithner's patch set for LED and OLED support [Input: wacom - add Intuos4 LED and OLED control](https://github.com/dtor/input/commit/5d7e7d479856f23eebc272128905a7ecada367fb) was introduced in the 3.2 kernel.  Binary sysfs attributes are used to provide manipulation of the LEDs and OLEDs.  Also posted on linuxwacom-devel is a [backport for earlier kernels](http://sourceforge.net/mailarchive/forum.php?thread_name=CAF8JNhLzLkFfc6fnORxnZ_V-T4UUKbTr0SsU8AyqxWpS4DNAsQ%40mail.gmail.com&forum_name=linuxwacom-devel) (link needs to be updated to point at github) which has been committed to the [input-wacom](https://github.com/linuxwacom/input-wacom) git repository. He has begun work implementing support for the new sysfs "wacom_led" attribute group through xf86-input-wacom's [[xsetwacom]].
+
+Users report they can choose which one of the 4 small LEDs to light up, make the intensity of the LED change when the stylus is touching the tablet, and send images to the OLEDs.
