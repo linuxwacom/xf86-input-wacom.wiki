@@ -309,23 +309,5 @@ In ''xorg.conf.d'' you may not be able to configure dependent devices, depending
 
 In your ''xorg.conf'' you can configure dependent devices but your configuration will likely not last through a hotplug.  Start entering your Options for each input tool below the last Option line you use from the [[example xorg.conf|Configuring-X#static-xorgconf-setup]] in your xorg.conf.  Unless you use the Nvidia binary video driver you are likely not to have an xorg.conf and would need to create one.  Locate it in /etc/X11 as /etc/X11/xorg.conf.  When you use a xorg.conf remember the "device names" in ''xinput list'' will be stylus, eraser, cursor, touch, and pad, depending on your input tools.
 
-## gnome-settings-daemon ##
-The ''gnome-settings-daemon'' is responsible for setting the parameters associated with a Gnome session. Beginning with Gnome 3, the daemon can detect when a tablet is plugged in and configure several settings:
 
-* Area
-* PressureCurve
-* Mode
-* TabletPCButton
-* Touch
-* Rotate
-
-Configuration can be set through the ''gsettings'' CLI program or the ''dconf-editor'' GUI. Keys are present under '''org.gnome.settings-daemon.peripherals.wacom'''
-
-In some cases it may be desirable to prevent gnome-settings-daemon from controlling the tablet. For example, GNOME Control Center provides no option for users to map ExpressKeys to mouse button events, but ''xsetwacom'' does. While disabling the daemon as outlined below will allow other configuration methods like [[xsetwacom]] or [[xorg.conf.d]] to work, it also prevents any of the settings stored in the GNOME Control Center (e.g. Cintiq calibration or pen preferences) from being applied after login. 
-
- #### Disable the Wacom plugin of gnome-settings-daemon ####
- gsettings set org.gnome.settings-daemon.plugins.gsdwacom active false
- 
- #### Enable the Wacom plugin of gnome-settings-daemon ####
- gsettings set org.gnome.settings-daemon.plugins.gsdwacom active true
 
