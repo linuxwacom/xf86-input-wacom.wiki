@@ -20,7 +20,7 @@ There is also the option of building and installing the driver from source. Befo
 |--------|----------|
 |Fedora, Red Hat, Mageia | `$ sudo yum install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
 | Ubuntu, Mint, Debian   | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
-| Arch Linux, Manjaro    | `$ sudo pacman -S --asdeps base-devel xorg-util-macros xorg-server-devel xproto xextproto inputproto randrproto xineramaproto ` |
+| Arch Linux, Manjaro    | `$ sudo pacman -S --needed --asdeps base-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
 
 To build a development version of the driver (e.g. if a developer has instructed you to test a version of the code), you will also need to install your distribution's "git", "automake", and "autoconf" packages.
 
