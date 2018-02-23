@@ -29,8 +29,8 @@ With all the build dependencies installed, you should now obtain a copy of the s
 At this point you should open a terminal, navigate to the extracted or cloned directory, and copy/paste the following commands to build and install the driver:
 
 ```sh
-$ ARGS="--prefix=/usr --libdir=$(readlink -e $(ls -d /usr/lib*/xorg/modules/input/../../../ | head -n1))"
-$ if test -x autogen.sh; then ./autogen.sh $ARGS; else ./configure $ARGS; fi && make && sudo make install || echo "Build Failed"
+$ set -- --prefix="/usr" --libdir="$(readlink -e $(ls -d /usr/lib*/xorg/modules/input/../../../ | head -n1))"
+$ if test -x ./autogen.sh; then ./autogen.sh "$@"; else ./configure "$@"; fi && make && sudo make install || echo "Build Failed"
 ```
 
 Unless the above commands printed out a "Build Failed" message, the driver was successfully installed. You can continue to the post-install steps below. Otherwise, please contact the linuxwacom developers for support.
