@@ -17,7 +17,7 @@ X Servers 1.8 and later use udev as the device enumeration backend on Linux. Unl
 
 More than one configuration snippet may apply to any device. Configuration settings are merged, but if the same setting is specified multiple times, only the last one is used. Usually, your distribution ships with a number of .conf files that will pick the right driver for your device. Thus, if you want to configure a particular device through xorg.conf.d snippets, you can usually skip the driver assignment - it's already done for you.
 
-The xf86-input-wacom git tree ships an example configuration file in [http://linuxwacom.git.sourceforge.net/git/gitweb.cgi?p=linuxwacom/xf86-input-wacom;a=blob;f=conf/50-wacom.conf;h=b1742bceb0f0abb033306adf68d4854ef438b288;hb=HEAD ''/conf/50-wacom.conf'']. Drop this into your local ''/etc/X11/xorg.conf.d'' directory and you're good to go.
+The xf86-input-wacom git tree ships an example configuration file in [70-wacom.conf](https://github.com/linuxwacom/xf86-input-wacom/blob/master/conf/70-wacom.conf)``. Drop this into your local ''/etc/X11/xorg.conf.d'' directory and you're good to go.
 
 For specific details on how to customize the your configuration, see the [[xorg.conf.d]] page.
 
