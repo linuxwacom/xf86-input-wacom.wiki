@@ -29,7 +29,7 @@ It helps to know which component is broken in order to more quickly find the sol
 Copy/paste the following command to gather some high-level information from your system. Attach the generated `libwacom-logs.txt.gz` file to the issue for review.
 
     $ D=$(mktemp -d linuxwacom-logs.XXXXXX); \
-      F=$(mktemp --suffix=".tar.gz" linuxwacom-logs.XXXXXX); \
+      F=$(mktemp --suffix=".tar.bz2" linuxwacom-logs.XXXXXX); \
       libwacom-list-local-devices > "$D/libwacom.txt"; \
       xsetwacom > "$D/xsetwacom.txt"; \
       journalctl -b0 _COMM=gdm-x-session > "$D/journalctl.txt"; \
@@ -38,7 +38,7 @@ Copy/paste the following command to gather some high-level information from your
       lsusb > "$D/lsusb.txt"; \
       dmesg > "$D/dmesg.txt"; \
       ls -d "$D" /var/log/Xorg.*.log* ~/.local/share/xorg/*.log* 2>/dev/null | \
-      tar czf "$F" -T -; rm -rf "$D"; echo "Logs saved to $F"
+      tar cjf "$F" -T -; rm -rf "$D"; echo "Logs saved to $F"
 
 ## Where To Report?
 * **Third-party issues:**
