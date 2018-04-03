@@ -7,11 +7,11 @@ Some issues are reported commonly enough that they deserve special mention. Plea
 
 | Symptom | Component |
 |-|-|
-| The GNOME/Unity/Cinnamon control panel detects the device, but it has incorrect information. | libwacom |
+| Any non-GNOME/Unity/Cinnamon control panel issue. | Third-party |
 | The GNOME/Unity/Cinnamon control panel settings (e.g. button mapping, display mapping, etc.) are misapplied. | GNOME |
 | The GNOME/Unity/Cinnamon control panel layout is incorrect. | GNOME |
 | The GNOME/Unity/Cinnamon control panel does not work correctly. | GNOME |
-| Any non-GNOME/Unity/Cinnamon control panel issue. | Third-party |
+| The GNOME/Unity/Cinnamon control panel detects the device, but it has incorrect information. | libwacom |
 | The device works but does not show up in `xsetwacom` | xf86-input-wacom |
 | The `xsetwacom` utility is not working properly. | xf86-input-wacom |
 | The device works but is misconfigured (non-GNOME/Unity/Cinnamon desktop). | xf86-input-wacom |
@@ -27,12 +27,12 @@ The [sysinfo.sh script](https://github.com/linuxwacom/wacom-hid-descriptors/blob
 ## Submitting Bug Reports
 Depending on the component which is at fault, you will need to file a bug in one of several places:
 
+**Third-Party:** Distributions based on desktops like KDE make use of control panels that the linuxwacom project does not test or review. It is recommended to get in touch with either the distribution or control panel developer to report issues.
+
 **GNOME:** If you are using Unity, Cinnamon, or any other fork of the GNOME 3 desktop, it is recommended to see if your issue is present in GNOME itself. One way to to this is to try your tablet inside the latest [Fedora Live CD](https://getfedora.org/) since this will have an up-to-date version of GNOME. If the issue is also present on the Live CD, you should file an issue directly against GNOME. Otherwise, please file an issue against your particular fork:
  * [gnome-control-center issues](https://gitlab.gnome.org/GNOME/gnome-control-center/issues)
  * [unity-control-center issues](https://bugs.launchpad.net/ubuntu/+source/unity-control-center/)
  * [cinnamon-control-center issues](https://github.com/linuxmint/cinnamon-control-center/issues)
-
-**Third-Party:** Distributions based on desktops like KDE make use of control panels that the linuxwacom project does not test or review. It is recommended to get in touch with either the distribution or control panel developer to report issues.
 
 **libwacom**: Issues with libwacom should be filed at **[libwacom issues](https://github.com/linuxwacom/libwacom/issues)**.
 
