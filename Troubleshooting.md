@@ -19,7 +19,7 @@ Some issues are reported commonly enough that they deserve special mention. Plea
 | The device works and shows up in `xsetwacom`, but behaves incorrectly in all programs -- not just graphics applications. | Kernel |
 | The device does not work at all. | Kernel |
 | The device is not listed in the output of `grep -H "" /sys/module/*wacom*/drivers/*/*/input/*/name` | Kernel |
-| Nothing is listed in the output of `ls /sys/module/ | grep wacom`. | Kernel |
+| Nothing is listed in the output of `ls -d /sys/module/*wacom*` | Kernel |
 
 ## Gathering Logs
 The [sysinfo.sh script](https://github.com/linuxwacom/wacom-hid-descriptors/blob/master/scripts/sysinfo.sh) from our wacom-hid-descriptors repository can be used to gather system information. When filing a bug, please run the script and attach its output for review.
