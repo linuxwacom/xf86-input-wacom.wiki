@@ -9,7 +9,7 @@ This section describes how to do a new xf86-input-wacom release. VERSION stands 
 0. Run the release script: '''sh release.sh'''. This script will push the tag and upload the tarball to the remote.
 0. Type up a short announce email summarising the new features in this version and append the git shortlog: '''git shortlog xf86-input-wacom-OLDVERSION..xf86-input-wacom-VERSION'''
 0. '''Sign off the email''' and send it to the [mailing lists](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
-0. Change the default download on Sourceforge to be the newly-uploaded tarball
+0. Legacy (Change the default download on Sourceforge to be the newly-uploaded tarball)
 0. Close all Sourceforge and Github bugs that were fixed in this release by setting the status to "closed-fixed" and posting the following message: "Fix available in xf86-input-wacom <version>"
 
 Note that it may take a while until the uploaded tarballs are available through the download links.
