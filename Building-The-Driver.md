@@ -25,7 +25,7 @@ There is also the option of building and installing the driver from source. Befo
 
 To build a development version of the driver (e.g. if a developer has instructed you to test a version of the code), you will also need to install your distribution's "git", "automake", and "autoconf" packages.
 
-With all the build dependencies installed, you should now obtain a copy of the source code. Unless you are building a development version, you should [download the latest xf86-input-wacom release](https://sourceforge.net/projects/linuxwacom/files/latest/download) directly from SourceForge and extract it to a convenient location. To build a development version, please instead use the specific "git clone" command provided by the developer.
+With all the build dependencies installed, you should now obtain a copy of the source code. Unless you are building a development version, you should [download the latest xf86-input-wacom release](https://github.com/linuxwacom/xf86-input-wacom/releases) and extract it to a convenient location. To build a development version, please instead use the specific "git clone" command provided by the developer.
 
 At this point you should open a terminal, navigate to the extracted or cloned directory, and copy/paste the following commands to build and install the driver:
 
