@@ -71,7 +71,7 @@ which means it is linear, i.e. reflecting the tablet's designed pressure respons
 </pre>
 You can also combine changes to the inner and outer pairs simultaneously (altering the control points relative to each other) to achieve the feel you prefer with your stylus and eraser.
 
-A graphical javascript demo is available [http://linuxwacom.sourceforge.net/misc/bezier.html here].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in xf86-input-wacom must have all four values between 0 and 100.
+A graphical javascript demo is available [[here|http://linuxwacom.sourceforge.net/misc/bezier.html]].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in xf86-input-wacom must have all four values between 0 and 100.
 
 ## Rotate ##
 > Tip: Prior to xf86-input-wacom-0.11.0 rotation was tool-specific. If you rotated the stylus tool, the eraser tool and all others still had the original rotation. To rotate the complete tablet with older versions of xf86-input-wacom, rotate all tools.
@@ -128,7 +128,7 @@ xsetwacom set "Wacom Intuos Pro M Pad pad" "StripRightDown" "4" "button +97 -97 
 The 90/91/etc indicates that gnome-settings-daemon (or some fork of it) is trying to control the tablet. g-s-d listens for these buttons (90/91/etc) to determine if you've used those particular parts of the pad.
 
 ### Table of New Parameter Names ###
-[[xsetwacom]]'s parameter names have changed over several revisions (the biggest change happened in [http://sourceforge.net/projects/linuxwacom/files/xf86-input-wacom/ xf86-input-wacom-0.10.11], released Feb 16, 2011). Reasons for changing parameters in xsetwacom include UI improvements or improved maintainability of the code. 
+[[xsetwacom]]'s parameter names have changed over several revisions (the biggest change happened in xf86-input-wacom-0.10.11, released Feb 16, 2011). Reasons for changing parameters in xsetwacom include UI improvements or improved maintainability of the code. 
 
 > Warning: A note to developers: do not rely on xsetwacom, as it's UI will change without warning.
 
