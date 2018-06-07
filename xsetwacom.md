@@ -71,7 +71,7 @@ which means it is linear, i.e. reflecting the tablet's designed pressure respons
 </pre>
 You can also combine changes to the inner and outer pairs simultaneously (altering the control points relative to each other) to achieve the feel you prefer with your stylus and eraser.
 
-A graphical javascript demo is available [[here|http://linuxwacom.sourceforge.net/misc/bezier.html]].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in xf86-input-wacom must have all four values between 0 and 100.
+A graphical javascript demo is available [[here|http://linuxwacom.github.io/bezier.html]].  Drag the two control points and follow the constraints described above to duplicate the effects of your ''PressureCurve'' parameter settings. Note that a valid pressure curve setting in xf86-input-wacom must have all four values between 0 and 100.
 
 ## Rotate ##
 > Tip: Prior to xf86-input-wacom-0.11.0 rotation was tool-specific. If you rotated the stylus tool, the eraser tool and all others still had the original rotation. To rotate the complete tablet with older versions of xf86-input-wacom, rotate all tools.
