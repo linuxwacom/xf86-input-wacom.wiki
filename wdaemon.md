@@ -71,7 +71,7 @@ For finer-grained matching (e.g. on a specific tablet), adjust the MatchProduct 
 ## HAL configuration ##
 wdaemon ships with a configuration example for HAL configuration (X Servers 1.5 to 1.7). The approach used is the same as for the [[xorg.conf.d snippet|https://github.com/linuxwacom/xf86-input-wacom/wiki/wdaemon/#xorgconfd-configuration-snippets]] above.
 
-See original text at http://linuxwacom.sourceforge.net/wiki/index.php/Wdaemon#HAL_configuration
+See original text at https://github.com/jigpu/linuxwacom-wiki-archive/blob/master/wiki/Wdaemon.md#hal-configuration
 
 <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;
