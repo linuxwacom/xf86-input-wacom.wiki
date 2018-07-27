@@ -167,6 +167,25 @@ xsetwacom set "Wacom Intuos4 6x9 pad" Button 8 "key ctrl s"  # save
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 9 "key ctrl z"  # Undo in Gimp
 </pre>
 
+### Intuos 5 ####
+Very similar to Intuos 4, but with some differences in button numbers:
+
+<pre>
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 2 "key ctrl"
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 3 "key alt"
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 8 "key shift"
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 9 "key ctrl alt shift o"  # Gimp brush down
+
+xsetwacom set "Wacom Intuos5 touch M Pad pad" AbsWheelDown "key shift plus"
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 1 "key 1"  # button inside touchring, zoom 100%
+xsetwacom set "Wacom Intuos5 touch M Pad pad" AbsWheelUp "key minus"
+
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 10 "key ctrl alt shift p"  # Gimp brush up
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 11 "key backspace"
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 12 "key ctrl s" # save
+xsetwacom set "Wacom Intuos5 touch M Pad pad" Button 13 "key ctrl z" # Undo in Gimp
+</pre>
+
 #### Cintiq 21 ####
 <pre>
 xsetwacom set "Wacom Cintiq 21UX2 pad" StripLeftDown "key minus"  # zoom out
