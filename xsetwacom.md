@@ -1,4 +1,4 @@
-> See also [[Tablet Configuration 1|Tablet-Configuration-1]]
+> See also [[Tablet Configuration 1: xsetwacom and xorg.conf]]
 
 xsetwacom is a commandline utility to change wacom driver settings at runtime. This includes direct settings of driver properties but also several 'indirect' settings (i.e. the xsetwacom command does not relate directly to a single property). For a detailed description of xsetwacom's commands and options, please refer to the man page. Also see [[Tablet Configuration|Tablet-Configuration-0]] for examples of how to use xsetwacom. This page provides a general overview and describes some of the [[quirks|https://github.com/linuxwacom/xf86-input-wacom/wiki/xsetwacom/#xsetwacom-command-parameter-usage]] you may encounter.
 
