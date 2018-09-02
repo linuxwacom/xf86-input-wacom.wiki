@@ -1,3 +1,4 @@
+[[previous: Intro|Tablet Configuration 0]] || [[next: Example scripts|Tablet Configuration 2: Example scripts]]
 
 This page shows you how to assemble a runtime or static configuration for a specific tablet or tablet PC model.  Additionally it demonstrates how to create profiles for various applications.
 
