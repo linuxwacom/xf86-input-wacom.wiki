@@ -1,3 +1,5 @@
+[[previous: xsetwacom and xorg.conf|Tablet Configuration 1: xsetwacom and xorg.conf]] || [[next: gnome settings daemon|Tablet Configuration 3: gnome settings daemon]]
+
 This page is for model specific configuration issues & tips.
 
 The LWP project welcomes additions to its mediawiki so please join in if you have contributions.
