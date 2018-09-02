@@ -1,3 +1,5 @@
+[[previous: Example scripts|Tablet Configuration 2: Example scripts]]
+
 ## gnome-settings-daemon ##
 The ''gnome-settings-daemon'' is responsible for setting the parameters associated with a Gnome session. Beginning with Gnome 3, the daemon can detect when a tablet is plugged in and configure several settings:
 
