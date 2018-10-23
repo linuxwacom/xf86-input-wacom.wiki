@@ -8,7 +8,7 @@ The easiest (and recommended) way to get support for Wacom hardware is to instal
 | Fedora, Red Hat, Mageia | `$ sudo -s 'yum makecache && yum install xorg-x11-drv-wacom'`            |
 | Ubuntu, Mint, Debian    | `$ sudo -s 'apt-get update && apt-get install xserver-xorg-input-wacom'` |
 | SUSE                    | `$ sudo -s 'zypper update && zypper install xf86-input-wacom'`           |
-| Arch Linux, Manjaro     | `$ sudo -s 'pacman -Sy && pacman -S xf86-input-wacom'`                   |
+| Arch Linux, Manjaro     | `$ sudo pacman -Syu xf86-input-wacom`                                    |
 | Gentoo                  | `$ sudo -s 'emerge --sync && emerge xf86-input-wacom'`                   |
 
 ## Building from Source ##
