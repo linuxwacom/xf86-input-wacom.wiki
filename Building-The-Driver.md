@@ -10,6 +10,7 @@ The easiest (and recommended) way to get support for Wacom hardware is to instal
 | SUSE                    | `$ sudo -s 'zypper update && zypper install xf86-input-wacom'`           |
 | Arch Linux, Manjaro     | `$ sudo pacman -Syu xf86-input-wacom`                                    |
 | Gentoo                  | `$ sudo -s 'emerge --sync && emerge xf86-input-wacom'`                   |
+| Adélie                  | `$ sudo apk add xf86-input-wacom`                                        |
 
 ## Building from Source ##
 > **See also:** [[Dependencies|Dependencies]]
