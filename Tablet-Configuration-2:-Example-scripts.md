@@ -1,4 +1,4 @@
-[[previous: xsetwacom and xorg.conf|Tablet Configuration 1: xsetwacom and xorg.conf]] || [[next: gnome settings daemon|Tablet Configuration 3: gnome settings daemon]]
+[[previous: xsetwacom and xorg.conf|Tablet Configuration 1: xsetwacom and xorg.conf]] || [[next: Tablet Configuration 3: GNOME 3|Tablet Configuration 3: GNOME 3]]
 
 This page is for model specific configuration issues & tips.
 
