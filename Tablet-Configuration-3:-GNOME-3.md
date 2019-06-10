@@ -1,0 +1,47 @@
+[[previous: Example scripts|Tablet Configuration 2: Example scripts]]
+
+## GNOME 3 ##
+The GNOME 3 desktop has native support for configuring Wacom tablets. The GNOME Control Center provides the ability to adjust various settings:
+* Monitor mapping
+* Pressure curve
+* Button / ExpressKey mapping
+* Left-handed orientation
+
+GNOME stores settings in its `dconf` database which can be edited either with the `gsettings` CLI program or the `dconf-editor` GUI. The location of settings has varied over time:
+
+* **GNOME < 3.6**
+  * `org.gnome.settings-daemon.peripherals.wacom:/org/gnome/settings-daemon/peripherals/wacom/usb:<VENDOR>-<PRODUCT>/`
+  * `org.gnome.settings-daemon.peripherals.wacom.stylus:/org/gnome/settings-daemon/peripherals/wacom/usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.eraser:/org/gnome/settings-daemon/peripherals/wacom/usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.tablet-button:/org/gnome/settings-daemon/peripherals/wacom/usb:${VENDOR}-${PRODUCT}/${BUTTONID}`
+
+* **GNOME <= 3.6 and < 3.16:**
+  * `org.gnome.settings-daemon.peripherals.wacom:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:<VENDOR>-<PRODUCT>`
+  * `org.gnome.settings-daemon.peripherals.wacom.stylus:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.eraser:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.tablet-button:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${BUTTONID}`
+
+* **GNOME >= 3.16 and < 3.24:**
+  * `org.gnome.settings-daemon.peripherals.wacom:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}`
+  * `org.gnome.settings-daemon.peripherals.wacom.stylus:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.eraser:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${TOOLID}`
+  * `org.gnome.settings-daemon.peripherals.wacom.tablet-button:/org/gnome/settings-daemon/peripherals/wacom/${MACHINEID}-usb:${VENDOR}-${PRODUCT}/${BUTTONID}`
+  * `org.gnome.desktop.peripherals.tablet.display:/org/gnome/desktop/peripherals/tablet/${VENDOR}:${PRODUCT}`
+
+* **GNOME >= 3.24**
+  * `org.gnome.desktop.peripherals.tablet:/org/gnome/desktop/peripherals/tablets/${VENDOR}:${PRODUCT}`
+  * `org.gnome.desktop.peripherals.stylus:/org/gnome/desktop/peripherals/stylus/default-${VENDOR}:${PRODUCT}`
+  * `org.gnome.desktop.peripherals.stylus:/org/gnome/desktop/peripherals/stylus/${SERIAL}`
+  * `org.gnome.desktop.peripherals.tablet.pad-button:/org/gnome/desktop/peripherals/tablets/${VENDOR}:${PRODUCT}/${TYPE}${LABEL}`
+  * `org.gnome.desktop.peripherals.touchscreen:/org/gnome/desktop/peripherals/touchscreen/${VENDOR}:${PRODUCT}`
+
+
+### Conflicts With Xsetwacom ###
+While the GNOME desktop offers convenient configuration, it does tend to conflict with the `xsetwacom` program if you want to apply more advanced settings. These conflicts are caused by how GNOME listens for tablet events and may not be easily worked around.
+
+GNOME versions prior to 3.24 can have their integration completely disabled by using the following command. The integration can be re-enabled at a later time by changing the last parameter to `true`.
+~~~
+$ gsettings set org.gnome.settings-daemon.plugins.gsdwacom active false
+~~~
+
+More recent versions use a different architecture that cannot be disabled.
