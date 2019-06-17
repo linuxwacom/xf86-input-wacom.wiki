@@ -3,7 +3,7 @@
 This section describes how to do a new xf86-input-wacom release. VERSION stands for the new version (e.g. 0.10.3), OLDVERSION for the previous version (e.g. 0.10.2). The release process is identical for libwacom, just replace "xf86-input-wacom" with the "libwacom".
 
 1. Edit `configure.ac` and change the version number. Commit with `git commit -sm "wacom VERSION" configure.ac` You **must not** have uncommitted changes when releasing a new version.
-1. Run `autoreconf -iv` or `autogen.sh`, build and install the driver. Verify that the new version shows in the `Xorg.log`.
+1. Run `autoreconf -iv` or `autogen.sh`, build and install the driver. Verify that the new version shows in `~/.local/share/xorg/Xorg.0.log`.
 1. Run `make distcheck`. If make distcheck fails, reset with `git reset --hard HEAD~1` and resolve the bugs first.
 1. Tag the module: `git tag -m "xf86-input-wacom VERSION" -s xf86-input-wacom-VERSION`. This will ask for your gpg key to do a signed tag.
 1. Push to the remote: `git push origin master`
