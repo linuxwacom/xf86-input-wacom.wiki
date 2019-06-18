@@ -24,6 +24,12 @@ There is also the option of building and installing the driver from source. Befo
 | Ubuntu HWE | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev-hwe-16.04 libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
 | Arch Linux, Manjaro    | `$ sudo pacman -S --needed --asdeps base-devel xorg-server-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
 
+To check if you are running HWE on Ubuntu issue the command:
+
+<pre>
+hwe-support-status --verbose
+</pre>
+
 To build a development version of the driver (e.g. if a developer has instructed you to test a version of the code), you will also need to install your distribution's "git", "automake", and "autoconf" packages.
 
 With all the build dependencies installed, you should now obtain a copy of the source code. Unless you are building a development version, you should [download the latest xf86-input-wacom release](https://github.com/linuxwacom/xf86-input-wacom/releases) and extract it to a convenient location. To build a development version, please instead use the specific "git clone" command provided by the developer.
