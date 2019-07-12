@@ -45,8 +45,8 @@ $ gsettings set org.gnome.settings-daemon.plugins.gsdwacom active false
 ~~~
 More recent versions use a different architecture that cannot be disabled.
 
-
-Also, when switching the display server from Wayland to Xorg, only the display server changes. gsettings where gnome stores the configuration are kept around. If you configured something under Wayland and switch to Xorg, those settings would be there and vice versa. To do a full reset, the following steps need to be executed:
+### Remove Existing Configuration ###
+When switching the display server from Wayland to Xorg, only the display server changes. gsettings where gnome stores the configuration are kept around. If you configured something under Wayland and switch to Xorg, those settings would be there and vice versa. To do a full reset, the following steps need to be executed:
 
 $ rm $HOME/.cache/gnome-control-center/wacom/*
 $ dconf reset -f /
