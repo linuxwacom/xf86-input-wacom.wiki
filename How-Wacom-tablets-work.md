@@ -13,7 +13,7 @@ When the serial tablet is reset, it defaults to a standard baud rate, often 3840
 
 Once configured, the tablet streams data back to the application as tools are brought into and out of proximity, are pressed against the tablet surface, or are tilted or inverted.
 
-If you have trouble with your serial tablet you can try some of the suggestions found in the [Serial Help](http://linuxwacom.sourceforge.net/wiki/index.php/Serial_Help) page.
+If you have trouble with your serial tablet you can try some of the suggestions found in the [Serial Help](https://github.com/jigpu/linuxwacom-wiki-archive/blob/master/wiki/Serial_Help.md) page.
 
 ## USB Tablets ##
 
