@@ -5,7 +5,7 @@ A patch that is suitable for merging has to meet a number of formal requirements
 * it must have a meaningful commit message
 * If applicable, the driver must pass [<code>make check</code>](https://github.com/linuxwacom/xf86-input-wacom/wiki/Test-Suite)
 
-Any patch that meets these requirements can be sent to the [linuxwacom-devel](https://lists.sourceforge.net/lists/listinfo/linuxwacom-devel)  mailing list for review and merging. Below is more information on each of these three points.
+Any patch that meets these requirements can submit a Pull Request for review and merging. Below is more information on each of these three points.
 
 
 ## Signing off your patch ##
