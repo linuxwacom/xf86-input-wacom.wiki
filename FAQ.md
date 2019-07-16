@@ -1,7 +1,7 @@
 Last edited January 2014
 
 ### Why linuxwacom and xf86-input-wacom? ###
-xf86-input-wacom was created as a fork of [linuxwacom](http://linuxwacom.sourceforge.net/index_old.php) for the following reasons:
+xf86-input-wacom was created as a fork of [linuxwacom](http://web.archive.org/web/20171211162648/http://linuxwacom.sourceforge.net/index_old.php) for the following reasons:
 
 * linuxwacom has collected some amount of cruft over the years, including some amount of ifdefs that attempt to support every X server version since XFree86-4.
 * xf86-input-wacom is an X11-only driver, the kernel driver is not part of xf86-input-wacom.
@@ -26,7 +26,7 @@ See [[Calibration]].
 See the [[Tablet Configuration 0]] [[Tablet Configuration 1]] and [[Tablet Configuration 2: Example Scripts]].
 
 ### How do I get a xsetwacom configuration to survive a hotplug event? ###
-In order to have your tablet configuration, set by run-time xsetwacom commands, survive the use of a KVM switch or other hotplug event the Linux Wacom Project hosts [[wdaemon]].  This is an update by Peter Hutterer of the original ''wdaemon'' by Aristeu Rozanski.  The original wdaemon is linked at the bottom of the section [Linuxwacom Tablet Hotplugging](http://linuxwacom.sourceforge.net/wiki/index.php/Linuxwacom_HOWTO#Hotplugging_the_device).  Wdaemon is different from other solutions, such as daemons that monitor DBus for hotplug events and reapply a xsetwacom script, in that it provides a permanent virtual kernel device that looks exactly like the physical tablet to userspace.  In effect it virtually disables tablet hotplugging.
+In order to have your tablet configuration, set by run-time xsetwacom commands, survive the use of a KVM switch or other hotplug event the Linux Wacom Project hosts [[wdaemon]].  This is an update by Peter Hutterer of the original ''wdaemon'' by Aristeu Rozanski.  The original wdaemon is linked at the bottom of the section [Linuxwacom Tablet Hotplugging](https://github.com/jigpu/linuxwacom-wiki-archive/blob/master/wiki/Linuxwacom_HOWTO.md#hotplugging-the-device).  Wdaemon is different from other solutions, such as daemons that monitor DBus for hotplug events and reapply a xsetwacom script, in that it provides a permanent virtual kernel device that looks exactly like the physical tablet to userspace.  In effect it virtually disables tablet hotplugging.
 
 ### How do I get the special features of my stylus to work? ###
 
