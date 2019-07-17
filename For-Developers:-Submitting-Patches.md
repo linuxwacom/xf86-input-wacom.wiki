@@ -30,7 +30,7 @@ The goal of a commit message is always to make others quickly aware of your moti
 
 
 ## Submitting and review ##
-Once submitted, it may take several days until a review comes in. In the best case, your patch went straight in. Many patches however need to be re-done before they are merged. Don't take it badly, even the maintainers of the driver regularly re-do the patches after review on the list. The main goal is to have an easy to understand, bug-free, maintainable codebase.
+Once submitted, it may take several days until a review comes in. In the best case, your patch went straight in. Many patches however need to be re-done before they are merged. Don't take it badly, even the maintainers of the driver regularly re-do the patches after review. The main goal is to have an easy to understand, bug-free, maintainable codebase.
 
 If you have to re-submit a patch, please state that this is a new version of a previous patch and list the differences to the previous version so reviewers can concentrate on that. The best space for this is after the '''--''' in the patch file. The part there is automatically removed when applying the patch. And example is
 <pre>
