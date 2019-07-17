@@ -1,5 +1,5 @@
-A patch that is suitable for merging has to meet a number of formal requirements:
-* it must be a [[git-formatted patch | For-Developers:-Using-Git]]
+A patchset that is suitable for merging has to meet a number of formal requirements:
+* it must be a submitted as a Pull Request on Github
 * it must be signed off
 * it must have a single-line subject (less than 72 characters)
 * it must have a meaningful commit message
