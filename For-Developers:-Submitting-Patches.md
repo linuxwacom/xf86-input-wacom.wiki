@@ -1,4 +1,14 @@
 ## Submitting and review ##
+
+A patchset that is suitable for merging has to meet a number of formal requirements:
+* it must be a submitted as a Pull Request on Github
+* each commit must be signed off
+* each commit must have a single-line subject (less than 72 characters)
+* each commit must have a meaningful commit message
+* If applicable, the driver must pass [<code>make check</code>](https://github.com/linuxwacom/xf86-input-wacom/wiki/Test-Suite)
+
+You can submit a Pull Request for review and merging if the patchset meets these requirements. Below is more information on each of these three points.
+
 Once submitted, it may take several days until a review comes in. In the best case, your patch went straight in. Many patches however need to be re-done before they are merged. Don't take it badly, even the maintainers of the driver regularly re-do the patches after review. The main goal is to have an easy to understand, bug-free, maintainable codebase.
 
 If you have to re-submit a patch, please state that this is a new version of a previous patch and list the differences to the previous version so reviewers can concentrate on that. The best space for this is after the '''--''' in the patch file. The part there is automatically removed when applying the patch. And example is
