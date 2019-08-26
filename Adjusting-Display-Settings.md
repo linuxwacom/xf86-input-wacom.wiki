@@ -16,7 +16,7 @@ Before using the ddcutil command for the first time, a pair of configuration twe
 
 ~~~
 # Automatically load the i2c-dev driver on boot
-echo 'i2c-dev' | sudo tee /etc/modprobe.d/i2c.conf
+echo 'i2c-dev' | sudo tee /etc/modules-load.d/i2c.conf
 
 # Allow members of the 'video' group to communicate with the monitor
 echo 'SUBSYSTEM=="i2c-dev", SUBSYSTEMS=="drm", GROUP="video", MODE="0660"' | sudo tee /etc/udev/rules.d/10-ddc.rules
