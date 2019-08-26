@@ -12,7 +12,7 @@ Other software may also available (e.g. "ddccontrol"), but we have not evaluated
 
 ### Configuration Tweaks
 
-Before using the ddcutil command for the first time, a pair of configuration tweaks are recommended. Without these tweaks, you may need to manually load the i2c-dev driver and/or run the ddcutil with "sudo".
+Before using the ddcutil command for the first time, a pair of configuration tweaks are recommended. Without these tweaks, you may need to manually load the i2c-dev driver and/or run the ddcutil with "sudo". After applying these tweaks, ensure that you are a member of the 'video' group (can check with the `groups` command or add yourself by running `sudo usermod -a -G video`) and then reboot.
 
 ~~~
 # Automatically load the i2c-dev driver on boot
