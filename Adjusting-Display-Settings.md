@@ -216,6 +216,8 @@ VCP code 0x14 (Select color preset           ): Setting: 5000 K (0x04)
 
 For monitors that support it, fine-tuned control of the color temperature may be possible by changing to one of the three user presets and then modifying VCP code 0x0C. The resulting temperature will be equal to this value set times the value in code 0x0B plus 3000K. If, for instance, the value in code 0x0B is 100 degrees Kelvin, then requesting 5500K could be done by setting code 0x0C to 25 since `(25 * 100 + 3000 = 5500)`.
 
+Some monitors may not return any capabilities, or may support more capabilities than indicated. You can try the `probe` command to discover hidden capabilities, but be aware that there is obviously no guarantee that any discovered settings will work properly.
+
 
 ## ddc-ftdi.py
 
