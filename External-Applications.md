@@ -18,15 +18,12 @@ This page is a list of external applications that can make use of Wacom tablets 
 ## Utilities ##
 ### Graphical Configuration Tools ###
 
-#### for xf86-input-wacom #### 
-* [Wacom Graphics Tablet](http://git.gnome.org/browse/gnome-control-center/tree/panels/wacom ): A [GNOME control center](http://git.gnome.org/browse/gnome-control-center) applet.  Using both the gnome-settings-daemon [ wacom plugin](http://git.gnome.org/browse/gnome-settings-daemon/tree/plugins/wacom) and [libwacom](https://github.com/linuxwacom/libwacom) the applet is gaining a full [feature set](http://blogs.gnome.org/cosimoc/2012/09/11/wacom-3-6/).
+#### Control Panels #### 
+* [Wacom Graphics Tablet](https://help.gnome.org/users/gnome-help/stable/wacom.html.en): A control panel integrated into the GNOME Control Center. Relies on libwacom to detect tablets and their available configuration options.
 
-* [Wacom Tablet](http://kde-apps.org/content/show.php/wacom+tablet?content=114856) : A KDE 4 KCModule.  This KDE system tool implements a GUI for the Wacom Linux Drivers and extends it with profile support to handle different button/pen layouts per profile.
+* [Wacom Tablet](https://userbase.kde.org/Wacomtablet): A control panel integrated into the KDE System Settings.
 
-#### for linuxwacom ####
-* [wacomcpl](https://github.com/jigpu/linuxwacom-wiki-archive/blob/master/wiki/Linuxwacom_HOWTO.md#building-wacomcpl): A Tcl/Tk-based GUI tool shipped as part of the [linuxwacom](http://web.archive.org/web/20171211162648/http://linuxwacom.sourceforge.net/index_old.php) tarball. It is now unsupported and does not work with [xf86-input-wacom](https://github.com/linuxwacom/xf86-input-wacom). The design of wacomcpl is not suited to hotplugging and it will not be updated. Since wacomcpl does not integrate with any desktop environment, any work on wacomcpl is a dead end. Do not work on wacomcpl, invest your efforts on integrating wacom support in your desktop environment instead.
-
-* [Wacom Control Panel](http://gtk-apps.org/content/show.php/Wacom+Control+Panel?content=104309): This utility allows you to automatically detect and configure a wide range of Wacom products. Automatically remembers and reapplies settings on startup.  Both linuxwacom and xf86-input-wacom versions available.  Last updated to support Ubuntu Maverick (10.10) Jun 2 2011. (development halted - developer willing to hand off project)
+* [wacom-gui](https://github.com/tb2097/wacom-gui): An alternative control panel intended for KDE, MATE, and other environments. Based on Python and Qt4.
 
 #### Other Utilities ####
 * [[wdaemon]]: A hotplugging daemon for wacom devices.
