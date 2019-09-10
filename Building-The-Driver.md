@@ -6,7 +6,7 @@ The easiest (and recommended) way to get support for Wacom hardware is to instal
 | Distro                  | Commands                                                                 |
 |-------------------------|--------------------------------------------------------------------------|
 | Fedora, Red Hat, Mageia | `$ sudo -s 'yum makecache && yum install xorg-x11-drv-wacom'`            |
-| Ubuntu, Mint, Debian    | `$ sudo -s 'apt-get update && apt-get install xserver-xorg-input-wacom'` |
+| Ubuntu, Mint, Debian    | `$ sudo sh -c "apt-get update && apt-get install $(apt-cache search xserver-xorg-input-wacom \| awk 'END{print $1}')"` |
 | SUSE                    | `$ sudo -s 'zypper update && zypper install xf86-input-wacom'`           |
 | Arch Linux, Manjaro     | `$ sudo pacman -Syu xf86-input-wacom`                                    |
 | Gentoo                  | `$ sudo -s 'emerge --sync && emerge xf86-input-wacom'`                   |
@@ -20,15 +20,8 @@ There is also the option of building and installing the driver from source. Befo
 | Distro | Commands |
 |--------|----------|
 |Fedora, Red Hat, Mageia | `$ sudo yum install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
-| Ubuntu, Mint, Debian   | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
-| Ubuntu HWE | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev-hwe-16.04 libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
+| Ubuntu, Mint, Debian   | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool $(apt-cache search xserver-xorg-dev \| awk 'END{print $1}') libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
 | Arch Linux, Manjaro    | `$ sudo pacman -S --needed --asdeps base-devel xorg-server-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
-
-To check if you are running HWE on Ubuntu issue the command:
-
-<pre>
-hwe-support-status --verbose
-</pre>
 
 To build a development version of the driver (e.g. if a developer has instructed you to test a version of the code), you will also need to install your distribution's "git", "automake", and "autoconf" packages.
 
