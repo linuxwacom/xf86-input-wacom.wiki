@@ -5,12 +5,12 @@ The easiest (and recommended) way to get support for Wacom hardware is to instal
 
 | Distro                  | Commands                                                                 |
 |-------------------------|--------------------------------------------------------------------------|
-| Fedora, Red Hat, Mageia | `$ sudo -s 'yum makecache && yum install xorg-x11-drv-wacom'`            |
-| Ubuntu, Mint, Debian    | `$ sudo sh -c "apt-get update && apt-get install xserver-xorg-input-wacom$(dpkg -S $(which Xorg) \| grep -Eo -- "-hwe-[^:]*")"` |
-| SUSE                    | `$ sudo -s 'zypper update && zypper install xf86-input-wacom'`           |
-| Arch Linux, Manjaro     | `$ sudo pacman -Syu xf86-input-wacom`                                    |
-| Gentoo                  | `$ sudo -s 'emerge --sync && emerge xf86-input-wacom'`                   |
-| Adélie                  | `$ sudo apk add xf86-input-wacom`                                        |
+| Fedora, Red Hat, Mageia | `sudo -s 'yum makecache && yum install xorg-x11-drv-wacom'`            |
+| Ubuntu, Mint, Debian    | `sudo sh -c "apt-get update && apt-get install xserver-xorg-input-wacom$(dpkg -S $(which Xorg) \| grep -Eo -- "-hwe-[^:]*")"` |
+| SUSE                    | `sudo -s 'zypper update && zypper install xf86-input-wacom'`           |
+| Arch Linux, Manjaro     | `sudo pacman -Syu xf86-input-wacom`                                    |
+| Gentoo                  | `sudo -s 'emerge --sync && emerge xf86-input-wacom'`                   |
+| Adélie                  | `sudo apk add xf86-input-wacom`                                        |
 
 ## Building from Source ##
 > **See also:** [[Dependencies|Dependencies]]
@@ -19,9 +19,9 @@ There is also the option of building and installing the driver from source. Befo
 
 | Distro | Commands |
 |--------|----------|
-|Fedora, Red Hat, Mageia | `$ sudo yum install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
-| Ubuntu, Mint, Debian   | `$ sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev$(dpkg -S $(which Xorg) \| grep -Eo -- "-hwe-[^:]*") libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
-| Arch Linux, Manjaro    | `$ sudo pacman -S --needed --asdeps base-devel xorg-server-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
+|Fedora, Red Hat, Mageia | `sudo yum install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
+| Ubuntu, Mint, Debian   | `sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev$(dpkg -S $(which Xorg) \| grep -Eo -- "-hwe-[^:]*") libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
+| Arch Linux, Manjaro    | `sudo pacman -S --needed --asdeps base-devel xorg-server-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
 
 To build a development version of the driver (e.g. if a developer has instructed you to test a version of the code), you will also need to install your distribution's "git", "automake", and "autoconf" packages.
 
@@ -30,8 +30,8 @@ With all the build dependencies installed, you should now obtain a copy of the s
 At this point you should open a terminal, navigate to the extracted or cloned directory, and copy/paste the following commands to build and install the driver:
 
 ```sh
-$ set -- --prefix="/usr" --libdir="$(readlink -e $(ls -d /usr/lib*/xorg/modules/input/../../../ | head -n1))"
-$ if test -x ./autogen.sh; then ./autogen.sh "$@"; else ./configure "$@"; fi && make && sudo make install || echo "Build Failed"
+set -- --prefix="/usr" --libdir="$(readlink -e $(ls -d /usr/lib*/xorg/modules/input/../../../ | head -n1))"
+if test -x ./autogen.sh; then ./autogen.sh "$@"; else ./configure "$@"; fi && make && sudo make install || echo "Build Failed"
 ```
 
 Unless the above commands printed out a "Build Failed" message, the driver was successfully installed. You can continue to the post-install steps below. Otherwise, please contact the linuxwacom developers for support.
