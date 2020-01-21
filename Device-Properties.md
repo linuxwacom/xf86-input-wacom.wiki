@@ -5,10 +5,9 @@ You will typically never need to directly interact with the driver properties un
 Note that not all of these properties may be available on a given system. Tools which interact with these properties should check to see which exist prior to trying to read or write to them.
 
 ## Table of Contents
- * [Adjusting Properties](#adjusting-properties)
+ * [Reading, Writing, and Watching Properties](#reading-writing-and-watching-properties)
    * [By Script](#by-script)
    * [Programmatically](#programmatically)
-     * [Watching for Changes](#watching-for-changes)
  * [Properties by Function](#properties-by-function)
    * [Tablet Identification](#tablet-identification)
    * [Tool Identification](#tool-identification)
@@ -19,14 +18,17 @@ Note that not all of these properties may be available on a given system. Tools 
    * [Gestures](#gestures)
    * [Misc.](#misc)
 
-## Adjusting Properties
+## Reading, Writing, and Watching Properties
 
 ### By Script
-The `xinput` command (installed as part of the `xorg-xinput` package or similar) can be used to read and write properties through the command-line. Please read `man xinput` for specific information on how to use the command.
+The `xinput` command (installed as part of the `xorg-xinput` package or similar) can be used to read and write properties through the command-line. Please read [`man xinput`](https://linux.die.net/man/1/xinput) for specific information on how to use the command.
 
 ### Programmatically
-
-#### Watching for Changes
+The source code to the `xinput` command provides a good starting point for reading and writing properties programmatically. Its [`src/properties.c`](https://gitlab.freedesktop.org/xorg/app/xinput/blob/master/src/property.c) file will be of particular interest. Also worth reading are the following pages:
+  * `[man xlistdeviceproperties](https://linux.die.net/man/3/xlistdeviceproperties)`
+  * `[man xgetdeviceproperty](https://linux.die.net/man/3/xgetdeviceproperty)`
+  * `[man xchangedeviceproperty](https://linux.die.net/man/3/xchangedeviceproperty)`
+  * http://who-t.blogspot.com/2008/10/device-properties-have-landed.html
 
 ## Properties by Function
 
