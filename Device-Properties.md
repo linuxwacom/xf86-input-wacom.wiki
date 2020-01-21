@@ -28,6 +28,7 @@ The source code to the `xinput` command provides a good starting point for readi
   * [`man xlistdeviceproperties`](https://linux.die.net/man/3/xlistdeviceproperties)
   * [`man xgetdeviceproperty`](https://linux.die.net/man/3/xgetdeviceproperty)
   * [`man xchangedeviceproperty`](https://linux.die.net/man/3/xchangedeviceproperty)
+  * [`man xgetatomname`](https://linux.die.net/man/3/xgetatomname)
   * http://who-t.blogspot.com/2008/10/device-properties-have-landed.html
 
 ## Properties by Function
