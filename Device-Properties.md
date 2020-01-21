@@ -64,8 +64,16 @@ The source code to the `xinput` command provides a good starting point for readi
 ### Button Actions
 | Property Name | Type | R/W | Description |
 |---------------|------|-----|-------------|
-| Wacom Button Actions | Atom[] | Read-Only | Look-up table mapping button number to action property |
-| Wacom button action <N> | Int32[] | Read-Write | List of encoded actions to perform on button press |
+| Wacom Button Actions | Atom[] | Read-Only | <p>Look-up table mapping button number to action property.</p><p>This variable-length array contains the names of Atoms that themselves store the actions to perform when a button is pressed. The array index corresponds to the button number: the first value is the Atom describing the first button, the second value the second button, etc. Logical button numbers 4-7 are skipped for historical reasons and filled with the `None` Atom if present.</p> |
+| Wacom button action <N> | Int32[] | Read-Write | <p>List of encoded actions to perform on button press.</p><p>This variable-length array contains an integer for each action that is to be performed when the button is pressed. Basic documentation of the encoding format can be found in the [`include/Xwacom.h`](https://github.com/linuxwacom/xf86-input-wacom/blob/master/include/Xwacom.h#L46) header file.</p> |
+
+### Gestures
+| Property Name | Type | R/W | Description |
+|---------------|------|-----|-------------|
+| Wacom Hover Click | Int8 | Read-Write | <p>Set whether side-switch clicks require an accompanying tap.</p><p>Some users prefer that clicks of a pen side-switch only be registered when accompanied with a tap of the pen tip. This can be for accuracy reasons (pressing the switch without the tip in contact may cause the pen to move slightly in response to the force) or for ergonomic reasons (requiring a tap can reduce the chances of an accidental side-switch activation). Accompanying taps are required when this property is zero.</p>  |
+| Wacom Enable Touch Gesture | Int8 | Read-Write | <p>Swap between driver-provided and desktop-provided gestures.</p><p>The xf86-input-wacom driver includes a basic touch gesture recognition engine that is capable of performing right-click, scroll, and zoom gestures. These gestures may be useful on systems which do not have a desktop-provided gesture-recognition engine. Enabling the gestures with a non-zero value prevents the desktop from receiving multi-touch events, while disabling gestures with a zero value prevents the driver from using multi-touch events.</p> |
+| Wacom Touch Gesture Parameters | Int32[3] | Read-Write | <p>Values adjusting the driver-provided gesture recognizer.</p><p>This array of 3 integers controlls the following gesture properties: `[$ZOOM_DISTANCE, $SCROLL_DISTANCE, $TAP_TIME]`. Adjusting the zoom distance controls how far a pair of fingers must move apart to trigger the zoom gesture. Adjusting the scroll distance controls how far a pair of fingers must hove vertically or horizontally to trigger the scroll gesture. Adjusting the tap time controls how long the driver will wait for a second contact in double-click and right-click gestures.</p> |
+| Wacom Panscroll Threshold | Int32 | Read-Write | <p>Adjust distance pen must move for panscroll gesture to trigger.</p> |
 
 ### Pointer Acceleration
 | Property Name | Type | R/W | Description |
@@ -74,15 +82,6 @@ The source code to the `xinput` command provides a good starting point for readi
 | Device Accel Constant Deceleration | Float | Read-Write |
 | Device Accel Adaptive Deceleration | Float | Read-Write |
 | Device Accel Velocity Scaling | Float | Read-Write |
-
-
-### Gestures
-| Property Name | Type | R/W | Description |
-|---------------|------|-----|-------------|
-| Wacom Hover Click | Int8 | Read-Write | Set whether side-switch clicks require an accompanying tap |
-| Wacom Enable Touch Gesture | Int8 | Read-Write | Swap between driver-provided and desktop-provided gestures |
-| Wacom Touch Gesture Parameters | Int8[3] | Read-Write | Driver-provided gesture settings |
-| Wacom Panscroll Threshold | Int32 | Read-Write | Adjust distance pen must move for panscroll gesture to trigger |
 
 ### Misc.
 | Property Name | Type | R/W | Description |
