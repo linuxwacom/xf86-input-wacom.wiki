@@ -86,8 +86,9 @@ The source code to the `xinput` command provides a good starting point for readi
 ### Misc.
 | Property Name | Type | R/W | Description |
 |---------------|------|-----|-------------|
-| Device Enabled | Int8 | Read-Write | Completely enable or disable a device |
-| Wacom Enable Touch | Int8 | Read-Write | Disable touch input, or see if it is disabled by hardware |
+| Device Enabled | Int8 | Read-Write | <p>Completely enable or disable a device.</p><p>The Xorg server uses this property to determine if a device should be used at all.</p> |
+| Wacom Enable Touch | Int8 | Read-Write | <p>Disable touch input through software.</p><p>Touch can be disabled by toggling this property on a touch device. This may be preferable to toggling the `Device Enabled` property which is not used by any of our software and likely indicates the (semi-)permanent preference of the user or system.</p> |
+| Wacom Hardware Touch Switch | Int8 | Read-Only | <p>See if touch has been disabled in hardware.</p><p>Several Wacom devices include switches or buttons that allow the user to disable touch input. The state of this switch can be read through this property.</p> |
 | Wacom Pressure Recalibration | Int8 | Read-Write | <p>Attempt to remove "pre-loaded" initial pressure from worn-out pens.<p><p>Worn out pens may report a non-zero amount of pressure as soon as they come into proximity. The driver can attempt to account for this and re-scale the usable pressure range when it occurs. This automatic re-scaling can, however, cause problems in environments where users rapidly "stab" the display since the driver may not see a zero-pressure event prior to contact.</p> |
-| Wacom Debug Levels | Int8[2] | Read-Write | Adjust the amount and type of logging produced by the driver |
+| Wacom Debug Levels | Int8[2] | Read-Write | <p>Adjust the amount and type of logging produced by the driver.<p><p>Defines the log level for the two different logging domains in the driver `[$TOOL_DBG_LEVEL, $TABLET_DBG_LEVEL]`. The former prints out information specific to individual tools while the latter prints out information about general device events. Debug information is logged to the X log file.</p> |
 | Wacom Serial ID binding | Int32 | Read-Write | <p>Bind the use of this device to a single pen.</p><p>Writing a serial number to this property will cause the driver to ignore events from pens that have a different serial number. The default value of `0` allows all pens to work with the device.</p> |
