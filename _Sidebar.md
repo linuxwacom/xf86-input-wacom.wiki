@@ -42,6 +42,7 @@
 * [[Configuring X]]
 * [[wdaemon]]
 * [[xorg.conf.d]]
+* [[Device Properties]]
 
 # Miscellaneous
 * [[Dependencies]]
