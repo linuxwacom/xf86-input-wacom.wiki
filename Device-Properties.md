@@ -1,5 +1,7 @@
 The xf86-input-wacom driver exposes a number of properties that may be used to monitor or modify its operation. These properties are used by tools like `xsetwacom` and the GNOME Control Center, and may be used by other applications as well. It is even possible to interact with these properties through shell scripts with the help of the [`xinput`](https://gitlab.freedesktop.org/xorg/app/xinput) utility.
 
+Note that not all of these properties may be available on a given system. Tools which interact with these properties should check to see which exist prior to trying to read or write to them.
+
 ## Table of Contents
  * [Adjusting Properties](#adjusting-properties)
    * [By Script](#by-script)
