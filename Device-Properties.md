@@ -88,6 +88,6 @@ The source code to the `xinput` command provides a good starting point for readi
 |---------------|------|-----|-------------|
 | Device Enabled | Int8 | Read-Write | Completely enable or disable a device |
 | Wacom Enable Touch | Int8 | Read-Write | Disable touch input, or see if it is disabled by hardware |
-| Wacom Pressure Recalibration | Int8 | Read-Write | Adjust how worn-out pens are treated |
+| Wacom Pressure Recalibration | Int8 | Read-Write | <p>Attempt to remove "pre-loaded" initial pressure from worn-out pens.<p><p>Worn out pens may report a non-zero amount of pressure as soon as they come into proximity. The driver can attempt to account for this and re-scale the usable pressure range when it occurs. This automatic re-scaling can, however, cause problems in environments where users rapidly "stab" the display since the driver may not see a zero-pressure event prior to contact.</p> |
 | Wacom Debug Levels | Int8[2] | Read-Write | Adjust the amount and type of logging produced by the driver |
 | Wacom Serial ID binding | Int32 | Read-Write | <p>Bind the use of this device to a single pen.</p><p>Writing a serial number to this property will cause the driver to ignore events from pens that have a different serial number. The default value of `0` allows all pens to work with the device.</p> |
