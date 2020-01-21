@@ -38,7 +38,7 @@ The xf86-input-wacom driver exposes a number of properties that may be used to m
 | Wacom Serial IDs | Int32[5] | Read-only | <p>Serial number and tool type for pen currently and previously in prox.</p><p>Format of the values is `[$TABLET_PID, $PREV_SERIAL, $PREV_TYPE, $CUR_SERIAL, $CUR_TYPE]`. Comparing the previous and current IDs can be used to determine if the user has switched between pens. Not all tablet models are capable of retrieving tool serial and type information, and in such case generic values will be used instead.</p> |
 | Wacom Tool Type | Atom | Read-only | <p>General class of tool represented by this device.</p><p>Possible values: `STYLUS`, `ERASER`, `PAD`, `CURSOR`, `TOUCH`</p> |
 
-## Tool Mapping
+### Tool Mapping
 | Property Name | Type | R/W | Description |
 |---------------|------|-----|-------------|
 | Coordinate Transformation Matrix | Float[9] | Read-Write | <p>Restrict the pointer to a single monitor, window, or arbitrary region of the desktop.<p><p>This is a 9-element affine transformation matrix in row-major order which operates in normalized desktop space. The default value `[1, 0, 0, 0, 1, 0, 0, 0, 1]` is the identity transform and leaves the tablet mapped to the entire desktop. Detailed information on how to adjust this property can be found in the [Dual and Multi-Monitor Set Up](Dual-and-Multi-Monitor-Set-Up#coordinate-transformation-matrix) article.<p> |
