@@ -25,9 +25,9 @@ The `xinput` command (installed as part of the `xorg-xinput` package or similar)
 
 ### Programmatically
 The source code to the `xinput` command provides a good starting point for reading, writing, and watching properties programmatically. Its [`src/properties.c`](https://gitlab.freedesktop.org/xorg/app/xinput/blob/master/src/property.c) file will be of particular interest. Also worth reading are the following pages:
-  * `[man xlistdeviceproperties](https://linux.die.net/man/3/xlistdeviceproperties)`
-  * `[man xgetdeviceproperty](https://linux.die.net/man/3/xgetdeviceproperty)`
-  * `[man xchangedeviceproperty](https://linux.die.net/man/3/xchangedeviceproperty)`
+  * [`man xlistdeviceproperties`](https://linux.die.net/man/3/xlistdeviceproperties)
+  * [`man xgetdeviceproperty`](https://linux.die.net/man/3/xgetdeviceproperty)
+  * [`man xchangedeviceproperty`](https://linux.die.net/man/3/xchangedeviceproperty)
   * http://who-t.blogspot.com/2008/10/device-properties-have-landed.html
 
 ## Properties by Function
