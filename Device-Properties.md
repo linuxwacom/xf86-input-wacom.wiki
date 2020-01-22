@@ -35,6 +35,9 @@ $ xinput set-int-prop <id> "<Property Name>" [8|16|32] <value> [<value> ...]
 
 # Set a float property
 $ xinput set-float-prop <id> "<Property Name>" <value> [<value> ...]
+
+# Watch device properties
+$ xinput watch-props <id>
 ~~~
 
 ### Programmatically
