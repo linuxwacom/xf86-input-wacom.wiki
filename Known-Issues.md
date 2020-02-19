@@ -4,11 +4,12 @@ This page provides information on several well known issues. If you are affected
 |-|-|
 | The device works, but is not detected by the GNOME/Unity/Cinnamon control panel (a "No tablet detected" or "No stylus detected" message). | [More information...](#no-tablet-detected)
 | I have multiple mouse pointers. | [More information...](#multiple-cursors) |
+| My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and behaves erratically. | [More information...](#android-misdetect) |
 
 ## Details
 
 <a name="no-tablet-detected"></a>
-### The device works, but is not detected by the GNOME/Unity/Cinnamon control panel (a "No tablet detected" or "No stylus detected" message).
+### Issue: The device works, but is not detected by the GNOME/Unity/Cinnamon control panel (a "No tablet detected" or "No stylus detected" message).
 
 **Description:** This is most likely due to a missing tablet definition in your "libwacom" database. The GNOME Control Center (as well as its Unity and Cinnamon forks) relies on this database to get information about your tablet like how many buttons are present, if it is integrated into a display, etc. If your distribution ships an out-of-date version of this database, the control panel will display a "No tablet detected" message. This often happens to users of tablets newer than their distribution and tablet PC users.
 
@@ -19,7 +20,7 @@ This page provides information on several well known issues. If you are affected
 
 
 <a name="multiple-cursors"></a>
-### I have multiple mouse pointers.
+### Issue: I have multiple mouse pointers.
 
 **Description:** If your system is running a Wayland-based session instead of an X11-based session, multiple pointers can appear. The Wayland compositor used in the GNOME desktop (and its forks) renders one pointer for the mouse and a separate pointer that appears and disappears whenever a pen is brought into proximity. This is by design and not considered an issue.
 
@@ -29,3 +30,23 @@ This page provides information on several well known issues. If you are affected
 3. Click the gear icon next to to the "Sign In" button.
 4. Select "GNOME on Xorg"
 5. Type in your password and press Enter.
+
+<a name="android-misdetect"></a>
+### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and behaves erratically
+
+**Description:** When a Wacom Intuos CTL-4100 or CTL-6100 is connected to a Linux system, it may briefly work before its status LED dims and the pointer begins to behave erratically. This is caused by the tablet mis-detecting the Linux OS as Android, which some firmware versions have special support for. When the tablet is in its "Android mode" it will dim its status LED and report data in a different incompatible format.
+
+**Affected models:**
+| Name  | Model Name | VID:PID |
+| ------------- | ------------- |------------- |
+| Wacom Intuos M  | CTL-6100  |056a:0375  |
+| Wacom Intuos BT M  | CTL-6100WL  |056a:0378  |
+| Wacom Intuos S  | CTL-4100  |056a:0374  |
+| Wacom Intuos BT S  |CTL-4100WL  |056a:0376  |
+
+**Steps to take:**
+You can manually switch the tablet back into "PC mode" by holding down the two outermost ExpressKeys for 3-4 seconds. Note that if the tablet is already in "PC mode", doing this will switch it into "Android mode".
+
+**References:**
+* [【はじめに】Android端末でペンタブレット(Wacom Intuos)を使用する方法](https://www.wacom.com/ja-jp/support?guideTitle=%E3%80%90%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E3%80%91Android%E7%AB%AF%E6%9C%AB%E3%81%A7%E3%83%9A%E3%83%B3%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88(Wacom-Intuos)%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&guideId=015-927)
+* https://github.com/linuxwacom/input-wacom/issues/149
