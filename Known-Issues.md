@@ -34,7 +34,7 @@ This page provides information on several well known issues. If you are affected
 <a name="android-misdetect"></a>
 ### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and behaves erratically
 
-**Description:** When a Wacom Intuos CTL-4100 or CTL-6100 is connected to a Linux system, it may briefly work before its status LED dims and the pointer begins to behave erratically. This is caused by the tablet mis-detecting the Linux OS as Android, which some firmware versions have special support for. When the tablet is in its "Android mode" it will dim its status LED and report data in a different incompatible format.
+**Description:** When a Wacom Intuos CTL-4100 or CTL-6100 is connected to a Linux system, it may briefly work before its status LED dims and the pointer begins to behave erratically. This is caused by the tablet mis-detecting the Linux OS as Android, which some firmware versions have special support for. When the tablet is in its "Android mode" it will dim its status LED and report data in a different incompatible format. The tablet's USB vendor ID as reported by `lsusb` will also change from 0x056A to 0x2D1F.
 
 **Affected models:**
 | Name  | Model Name | VID:PID |
