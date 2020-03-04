@@ -47,6 +47,8 @@ This page provides information on several well known issues. If you are affected
 **Steps to take:**
 You can manually switch the tablet back into "PC mode" by holding down the two outermost ExpressKeys for 3-4 seconds. Note that if the tablet is already in "PC mode", doing this will switch it into "Android mode".
 
+![Graphic illustration of how to switch modes](https://raw.githubusercontent.com/wiki/linuxwacom/xf86-input-wacom/images/android-pc-switch.png)
+
 **References:**
 * [【はじめに】Android端末でペンタブレット(Wacom Intuos)を使用する方法](https://www.wacom.com/ja-jp/support?guideTitle=%E3%80%90%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E3%80%91Android%E7%AB%AF%E6%9C%AB%E3%81%A7%E3%83%9A%E3%83%B3%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88(Wacom-Intuos)%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&guideId=015-927)
 * https://github.com/linuxwacom/input-wacom/issues/149
