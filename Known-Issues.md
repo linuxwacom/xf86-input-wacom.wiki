@@ -5,6 +5,7 @@ This page provides information on several well known issues. If you are affected
 | The device works, but is not detected by the GNOME/Unity/Cinnamon control panel (a "No tablet detected" or "No stylus detected" message). | [More information...](#no-tablet-detected)
 | I have multiple mouse pointers. | [More information...](#multiple-cursors) |
 | My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and behaves erratically. | [More information...](#android-misdetect) |
+| The pen sometimes doesn't work or is offset when using some Qt-based applications. | [More information...](#qt-bug) |
 
 ## Details
 
@@ -52,3 +53,15 @@ You can manually switch the tablet back into "PC mode" by holding down the two o
 **References:**
 * [【はじめに】Android端末でペンタブレット(Wacom Intuos)を使用する方法](https://www.wacom.com/ja-jp/support?guideTitle=%E3%80%90%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E3%80%91Android%E7%AB%AF%E6%9C%AB%E3%81%A7%E3%83%9A%E3%83%B3%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88(Wacom-Intuos)%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&guideId=015-927)
 * https://github.com/linuxwacom/input-wacom/issues/149
+
+<a name="qt-issue"></a>
+### Issue: The pen sometimes doesn't work or is offset when using some Qt-based applications.
+
+**Description:** When using some Qt-based applications (LibreOffice, VLC, VirtualBox, OBS, Gwenviewer, Kontact, etc.) the pen may not work or have an offset within some portions of the program. This bug was introduced in Qt 5.13/5.12.4 and affects the "embedded windows" used by a limited number of programs. It is expected to be fixed in Qt 5.14.1, though note that some applications may not use the system-installed version of Qt, so the issue could persist in limited cases even after receiving the update.
+
+**Steps to take:**
+You can work around this issue by running the affected program from the command-line with a special environment flag. Use `QT_XCB_TABLET_LEGACY_COORDINATES=1 <program>` to run the program instead.
+
+**References:**
+* https://github.com/linuxwacom/xf86-input-wacom/issues/93
+* https://bugreports.qt.io/browse/QTBUG-77826
