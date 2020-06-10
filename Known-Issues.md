@@ -6,6 +6,7 @@ This page provides information on several well known issues. If you are affected
 | I have multiple mouse pointers. | [More information...](#multiple-cursors) |
 | My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and seems to be miscalibrated. | [More information...](#android-misdetect) |
 | The pen sometimes doesn't work or is offset when using some Qt-based applications. | [More information...](#qt-offset-bug) |
+| My tablet buttons are set up in the wrong order in GNOME. | [More information...](#gnome-bamboo-buttons) |
 
 ## Details
 
@@ -65,3 +66,15 @@ You can work around this issue by running the affected program from the command-
 **References:**
 * https://github.com/linuxwacom/xf86-input-wacom/issues/93
 * https://bugreports.qt.io/browse/QTBUG-77826
+
+
+<a name="gnome-bamboo-buttons"></a>
+### Issue: My tablet buttons are set up in the wrong order in GNOME.
+
+**Description:** When using the GNOME Control Center to configure the buttons on your Bamboo or (non-pro) Intuos tablet, the UI may highlight a different button that what you are pressing. One of the buttons may not even highlight any UI element. This bug is caused by these devices sending a different set of buttons than GNOME is expecting to receive. GNOME expects to see X11 mouse buttons 1, 2, 3, and 8 from a four-button tablet; Bamboo tablets actually send buttons 1, 3, 8, and 9. The different button numbering is intentional to make Bamboo tablets more usable out of the box in non-GNOME environments. Until GNOME supports the modified button numbering used by these tablets, its Control Center will not be compatible out of the box.
+
+**Steps to take:**
+As a workaround, you can use the [wacom-gnome-compat.sh script](https://gist.github.com/jigpu/fde784840ba5731726e7382952b0d5ed) to generate an xorg.conf.d configuration snippet that will have our driver send GNOME-compatible events. Run the script and then press each of the buttons on your tablet from top to bottom (or left to right). When all buttons have been pressed, press the `q` key. The script will run a series of xsetwacom commands to configure the tablet to send a GNOME-compatible set of buttons. Test that the order is correct in the GNOME Control Center, re-running the command with a different sequence of button presses if not. If the order is correct you can save the generated xorg.conf.d snippet into `/etc/X11/xorg.conf.d` to make the change permanent.
+
+**References:**
+* https://github.com/linuxwacom/input-wacom/issues/191
