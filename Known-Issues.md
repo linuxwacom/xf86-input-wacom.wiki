@@ -86,7 +86,7 @@ As a workaround, you can use the [wacom-gnome-compat.sh script](https://gist.git
 **Description:** Your tablet may work for a short time prior to logging in, but after logging in it works momentarily and then stops. If you check your system logs, you see an "endpoint stalled or request not supported" message (e.g. by running run `sudo journalctl -b0 --grep="endpoint stalled or request not supported"`). This indicates that the system's fwupd daemon may be conflicting with your tablet. It has been known to occur with limited combinations of tablet and operating system (e.g. MobileStudio Pro with CentOS 8.1).
 
 **Steps to take:**
-To confirm if a fwupd conflict is the cause of the problem, you can edit `/etc/fwupd/daemon.conf` and add `wacomhid` to the list of blacklisted plugins (e.g. `BlacklistPlugins=test;wacomhid`). After making the change, reboot the system and see if the issue persists. If it does, the issue is likely not with fwupd; please file an issue at https://github.com/linuxwacom/xf86-input-wacom/issues/ with all your details.
+To confirm if a fwupd conflict is the cause of the problem, you can edit `/etc/fwupd/daemon.conf` and add the Wacom plugins to the blacklisted: `BlacklistPlugins=wacomhid;wacom_raw;wacom_usb`). After making the change, reboot the system and see if the issue persists. If it does, the issue is likely not with fwupd; please file an issue at https://github.com/linuxwacom/xf86-input-wacom/issues/ with all your details.
 
 **References:**
 * https://github.com/fwupd/fwupd/issues/882
