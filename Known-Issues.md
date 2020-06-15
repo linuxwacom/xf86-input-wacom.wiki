@@ -7,6 +7,7 @@ This page provides information on several well known issues. If you are affected
 | My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and seems to be miscalibrated. | [More information...](#android-misdetect) |
 | The pen sometimes doesn't work or is offset when using some Qt-based applications. | [More information...](#qt-offset-bug) |
 | My tablet buttons are set up in the wrong order in GNOME. | [More information...](#gnome-bamboo-buttons) |
+| My tablet stops working a few seconds / minutes after logging in, and "endpoint stalled or request not supported" is logged. | [More information...](#fwupd-bug) |
 
 ## Details
 
@@ -78,3 +79,15 @@ As a workaround, you can use the [wacom-gnome-compat.sh script](https://gist.git
 
 **References:**
 * https://github.com/linuxwacom/input-wacom/issues/191
+
+<a name="fwupd-bug"></a>
+### Issue: My tablet stops working a few seconds / minutes after logging in, and "endpoint stalled or request not supported" is logged.
+
+**Description:** Your tablet may work for a short time prior to logging in, but after logging in it works momentarily and then stops. If you check your system logs, you see an "endpoint stalled or request not supported" message (e.g. by running run `sudo journalctl -b0 --grep="endpoint stalled or request not supported"`). This indicates that the system's fwupd daemon may be conflicting with your tablet. It has been known to occur with limited combinations of tablet and operating system (e.g. MobileStudio Pro with CentOS 8.1).
+
+**Steps to take:**
+To confirm if a fwupd conflict is the cause of the problem, you can edit `/etc/fwupd/daemon.conf` and add `wacomhid` to the list of blacklisted plugins (e.g. `BlacklistPlugins=test;wacomhid`). After making the change, reboot the system and see if the issue persists. If it does, the issue is likely not with fwupd; please file an issue at https://github.com/linuxwacom/xf86-input-wacom/issues/ with all your details.
+
+**References:**
+* https://github.com/fwupd/fwupd/issues/882
+* https://github.com/linuxwacom/input-wacom/issues/189
