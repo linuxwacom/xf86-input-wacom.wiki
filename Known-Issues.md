@@ -35,7 +35,7 @@ This page provides information on several well known issues. If you are affected
 5. Type in your password and press Enter.
 
 <a name="android-misdetect"></a>
-### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and seems to be miscalibrated
+### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) seems to be miscalibrated has a dim status LED
 
 **Description:** When a Wacom Intuos CTL-4100 or CTL-6100 is connected to a Linux system, it may briefly work before its status LED dims and the pointer begins to behave as through it is miscalibrated. The left half of the tablet is mapped to the desktop and the right half pins the pointer to the right edge. This is caused by the tablet mis-detecting the Linux OS as Android, which some firmware versions have special support for. When the tablet is in its "Android mode" it will dim its status LED and report data in a different incompatible format. The tablet's USB vendor ID as reported by `lsusb` will also change from 0x056A to 0x2D1F.
 
@@ -53,6 +53,8 @@ You can manually switch the tablet back into "PC mode" by holding down the two o
 ![Graphic illustration of how to switch modes](https://raw.githubusercontent.com/wiki/linuxwacom/xf86-input-wacom/images/android-pc-switch.png)
 
 **References:**
+* https://www.wacom.com/en-us/support?guideTitle=How-can-I-manually-switch-the-Wacom-Intuos-into-Android-mode%3F&guideId=016-549
+* https://community.wacom.com/making-your-wacom-intuos-mobile-introducing-android-compatibility/
 * [【はじめに】Android端末でペンタブレット(Wacom Intuos)を使用する方法](https://www.wacom.com/ja-jp/support?guideTitle=%E3%80%90%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E3%80%91Android%E7%AB%AF%E6%9C%AB%E3%81%A7%E3%83%9A%E3%83%B3%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88(Wacom-Intuos)%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&guideId=015-927)
 * https://github.com/linuxwacom/input-wacom/issues/149
 
