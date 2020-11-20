@@ -4,7 +4,7 @@ This page provides information on several well known issues. If you are affected
 |-|-|
 | The device works, but is not detected by the GNOME/Unity/Cinnamon control panel (a "No tablet detected" or "No stylus detected" message). | [More information...](#no-tablet-detected)
 | I have multiple mouse pointers. | [More information...](#multiple-cursors) |
-| My Wacom Intuos (CTL-4100 or CTL-6100) has a dim status LED and seems to be miscalibrated. | [More information...](#android-misdetect) |
+| My Wacom Intuos (CTL-4100 or CTL-6100) seems to be miscalibrated and has a dimmed status LED. | [More information...](#android-misdetect) |
 | The pen sometimes doesn't work or is offset when using some Qt-based applications. | [More information...](#qt-offset-bug) |
 | My tablet buttons are set up in the wrong order in GNOME. | [More information...](#gnome-bamboo-buttons) |
 | My tablet stops working a few seconds / minutes after logging in, and "endpoint stalled or request not supported" is logged. | [More information...](#fwupd-bug) |
@@ -35,7 +35,7 @@ This page provides information on several well known issues. If you are affected
 5. Type in your password and press Enter.
 
 <a name="android-misdetect"></a>
-### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) seems to be miscalibrated has a dim status LED
+### Issue: My Wacom Intuos (CTL-4100 or CTL-6100) seems to be miscalibrated and has a dimmed status LED
 
 **Description:** When a Wacom Intuos CTL-4100 or CTL-6100 is connected to a Linux system, it may briefly work before its status LED dims and the pointer begins to behave as through it is miscalibrated. The left half of the tablet is mapped to the desktop and the right half pins the pointer to the right edge. This is caused by the tablet mis-detecting the Linux OS as Android, which some firmware versions have special support for. When the tablet is in its "Android mode" it will dim its status LED and report data in a different incompatible format. The tablet's USB vendor ID as reported by `lsusb` will also change from 0x056A to 0x2D1F.
 
