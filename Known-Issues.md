@@ -8,6 +8,7 @@ This page provides information on several well known issues. If you are affected
 | The pen sometimes doesn't work or is offset when using some Qt-based applications. | [More information...](#qt-offset-bug) |
 | My tablet buttons are set up in the wrong order in GNOME. | [More information...](#gnome-bamboo-buttons) |
 | My tablet stops working a few seconds / minutes after logging in, and "endpoint stalled or request not supported" is logged. | [More information...](#fwupd-bug) |
+| My PC's integrated touchscreen / pen stop working after it suspends. | [More information...](#s3-suspend-bug) |
 
 ## Details
 
@@ -70,7 +71,6 @@ You can work around this issue by running the affected program from the command-
 * https://github.com/linuxwacom/xf86-input-wacom/issues/93
 * https://bugreports.qt.io/browse/QTBUG-77826
 
-
 <a name="gnome-bamboo-buttons"></a>
 ### Issue: My tablet buttons are set up in the wrong order in GNOME.
 
@@ -93,3 +93,34 @@ To confirm if a fwupd conflict is the cause of the problem, you can edit `/etc/f
 **References:**
 * https://github.com/fwupd/fwupd/issues/882
 * https://github.com/linuxwacom/input-wacom/issues/189
+
+<a name="s3-suspend-bug"></a>
+### Issue: My PC's integrated touchscreen / pen stop working after it suspends.
+
+**Description:**
+Some tablet PCs with a built-in Wacom AES sensor (touchscreen / pen) may have the hardware stop working after a suspend and resume cycle. The issue most often occurs when suspending by closing the lid, but may also happen in other circumstances. If the output of `lsusb` is compared before and after, the Wacom device will be missing from the output when this issue occurs. The issue appears to be caused by a bug in the system's embedded controller firmware which fails to restore power to the device after waking from S3 sleep. Lower sleep states like S2idle do not appear to be affected.
+
+**Steps to take:**
+There are a few possible workarounds for this issue:
+
+* **Workaround 1: Set the sleep state to "Windows" in the BIOS.** This option appears to be available for several Lenovo models.
+    1. Enter your system's BIOS
+    2. Search for a setting named "Sleep State" (or something similar).
+    3. Ensure it is set to "Windows", or a value which mentions S2idle rather than S3.
+    4. Reboot and see if the issue is fixed.
+* **Workaround 2: Change the `mem_sleep` parameter to s2idle.** This option may be required if there is no way to change the sleep behavior in the BIOS, but will cause additional power drain while sleeping.
+    1. Run `cat /sys/power/mem_sleep`. Its output should look something like `s2idle shallow [deep]`
+    2. If "s2idle" is in the output and not already surrounded by brackets, run `echo s2idle | sudo tee /sys/power/mem_sleep`
+    3. Re-run `cat /sys/power/mem_sleep` and verify that s2idle is now surrounded by brackets.
+    4. Suspend the system and see if the issue is fixed.
+    5. If the issue is fixed, you will need to add `mem_sleep_default=s2idle` to your kernel's boot command-line. See your distribution's documentation for editing the kernel command-line in GRUB or whichever bootloader your system uses.
+* **Workaround 3: Quickly close and re-open the device.** This option is may allow you to temporarily get the sensor working again without any system changes.
+    1. If the sensor has stopped working after suspend:
+    2. Close the lid and then "quickly" open the lid again.
+    3. If done properly the system may re-detect the sensor, do a short suspend/resume cycle, and then leave the sensor in a working state.
+
+**References:**
+* https://github.com/linuxwacom/input-wacom/issues/110#issuecomment-769583270
+* https://bugzilla.kernel.org/show_bug.cgi?id=203667
+* https://github.com/linuxwacom/input-wacom/issues/110#issuecomment-770354471
+* https://wiki.archlinux.org/index.php/Lenovo_ThinkPad_X1_Yoga_(Gen_3)#Fix_touchscreen_after_resume
