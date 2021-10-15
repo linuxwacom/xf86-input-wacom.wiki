@@ -49,7 +49,7 @@ This page provides information on several well known issues. If you are affected
 | Wacom Intuos BT S  |CTL-4100WL  |056a:0376  |
 
 **Steps to take:**
-You can manually switch the tablet back into "PC mode" by holding down the two outermost ExpressKeys for 3-4 seconds. Note that if the tablet is already in "PC mode", doing this will switch it into "Android mode".
+You can manually switch the tablet back into "PC mode" by holding down the two outermost ExpressKeys for 3-4 seconds. Note that if the tablet is already in "PC mode", doing this will switch it into "Android mode". This issue should be resolved once your distribution starts shipping version 1.6.2 or later of fwupd.
 
 ![Graphic illustration of how to switch modes](https://raw.githubusercontent.com/wiki/linuxwacom/xf86-input-wacom/images/android-pc-switch.png)
 
