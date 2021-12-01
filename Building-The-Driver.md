@@ -27,7 +27,9 @@ To build a development version of the driver (e.g. if a developer has instructed
 
 With all the build dependencies installed, you should now obtain a copy of the source code. Unless you are building a development version, you should [download the latest xf86-input-wacom release](https://github.com/linuxwacom/xf86-input-wacom/releases) and extract it to a convenient location. To build a development version, please instead use the specific "git clone" command provided by the developer.
 
-At this point you should open a terminal, navigate to the extracted or cloned directory, and copy/paste the following commands to build and install the driver:
+At this point you should open a terminal, navigate to the extracted or cloned directory, and copy/paste the following commands to build and install the driver.
+
+### Building with autotools ###
 
 ```sh
 set -- --prefix="/usr" --libdir="$(readlink -e $(ls -d /usr/lib*/xorg/modules/input/../../../ | head -n1))"
@@ -35,6 +37,19 @@ if test -x ./autogen.sh; then ./autogen.sh "$@"; else ./configure "$@"; fi && ma
 ```
 
 Unless the above commands printed out a "Build Failed" message, the driver was successfully installed. You can continue to the post-install steps below. Otherwise, please contact the linuxwacom developers for support.
+
+### Building with meson ###
+
+Supported since xf86-input-wacom 0.41.0
+
+```sh
+meson setup builddir/ -Dprefix=/usr
+cd builddir/
+meson compile
+sudo meson install
+```
+
+Unless the above commands failed, the driver was successfully installed. You can continue to the post-install steps below. Otherwise, please contact the linuxwacom developers for support.
 
 ## Post-Install ##
 In order to begin using the driver, you will need to log out so that the Xorg server can restart. In addition, it may be necessary to configure X before you can use your tablet; see the [[configuring X]] page for more information.
