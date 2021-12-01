@@ -19,7 +19,7 @@ There is also the option of building and installing the driver from source. Befo
 
 | Distro | Commands |
 |--------|----------|
-|Fedora, Red Hat, Mageia | `sudo yum install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
+|Fedora, Red Hat, Mageia | `sudo dnf install gcc xorg-x11-util-macros xorg-x11-server-devel libXext-devel libXi-devel libXrandr-devel libXinerama-devel libudev-devel` |
 | Ubuntu, Mint, Debian   | `sudo apt-get install autoconf pkg-config make xutils-dev libtool xserver-xorg-dev$(dpkg -S $(which Xorg) \| grep -Eo -- "-hwe-[^:]*") libx11-dev libxi-dev libxrandr-dev libxinerama-dev libudev-dev` |
 | Arch Linux, Manjaro    | `sudo pacman -S --needed --asdeps base-devel xorg-server-devel xorg-util-macros xorgproto libxinerama libxrandr libxi ` |
 
