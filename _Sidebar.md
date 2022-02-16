@@ -29,8 +29,8 @@
 * **Contributing**
   * [[Coding Style]]
   * [[For Developers: Making Patches]]
-  * [[For Developers: Making Releases]]
   * [[For Developers: Submitting Patches]]
+  * [[For Developers: Making Releases]]
 
 # Support
 * [Mailing lists and Support](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
