@@ -1,6 +1,6 @@
 A patchset that is suitable for merging has to meet a number of formal requirements:
 
-* Each commit in the patchset **must** have a [[well-formatted and meaningful commit message|For Developers: Making Patches]].
+* Each commit in the patchset **must** have a [[well-formatted and meaningful commit message|For Developers: Commit Messages]].
 * Each commit in the patchset **must** compile without errors.
 * Each commit in the patchset *should not* produce compiler warnings.
 * The patchset as a whole **must** pass the driver's [[test suite]].
