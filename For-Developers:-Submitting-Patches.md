@@ -3,7 +3,7 @@ A patchset that is suitable for merging has to meet a number of formal requireme
 * Each commit in the patchset **must** have a [[well-formatted and meaningful commit message|For Developers: Commit Messages]].
 * Each commit in the patchset **must** compile without errors.
 * Each commit in the patchset *should not* produce compiler warnings.
-* The patchset as a whole **must** pass the driver's [[test suite]].
+* The patchset as a whole **must** pass the driver's [[test suite|For Developers: Unit Testing]].
 * The patchset as a whole *should* pass Github's automated test suite.
 
 A "Pull Request" can be submitted for a patchset once it meets the above requirements. Please see [Github's documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests) for specific details. Briefly, however, the process is as follows:
