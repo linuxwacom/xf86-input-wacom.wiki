@@ -24,11 +24,11 @@
   * [[Debugging]]
   * [[Known Issues]]
   * [[Pen Wear]]
-  * [[Test Suite]]
   * [[Troubleshooting]]
 * **Contributing**
   * [[Coding Style]]
-  * [[For Developers: Commit Messages]]
+  * [[For Developers: Making Patches]]
+  * [[For Developers: Unit Testing]]
   * [[For Developers: Submitting Patches]]
   * [[For Developers: Making Releases]]
 
