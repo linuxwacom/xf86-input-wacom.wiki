@@ -28,7 +28,7 @@
   * [[Troubleshooting]]
 * **Contributing**
   * [[Coding Style]]
-  * [[For Developers: Making Patches]]
+  * [[For Developers: Commit Messages]]
   * [[For Developers: Submitting Patches]]
   * [[For Developers: Making Releases]]
 
