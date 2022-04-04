@@ -39,7 +39,7 @@ Commit messages should be styled to follow a standard format. This format consis
 If you are handling a patch on behalf of another person (e.g. backporting a patch from upstream, merging a patch from someone else, etc.) you should generally avoid making changes to it. You may safely *append* your own sign-off tags to the very end (please *do not* insert new tags in the middle of an existing sign-off section) as a final action, however.
 
 ### Signing off your patch ###
-The end of every commit message should have a "sign-off section" which contains additional metadata in a standardized form. At minimum this section should have a `Signed-off-by` tag, but it is encouraged to add other tags which may be relevant. For example, if your patch fixes a bug, include the hash and patch title of the patch you are fixing in your commit message along with a link to any relevant bug reports. If this is Linux kernel patch that fixes a bug, you may also want to CC stable with the earliest version of the kernel that contains this bug.
+The end of every commit message should have a "sign-off section" which contains additional metadata in a standardized form. At minimum this section should have a `Signed-off-by` tag, but it is encouraged to add other tags which may be relevant. For example, if your patch fixes a bug, include the hash and patch title of the patch you are fixing in your commit message along with a link to any relevant bug reports. Bug fixes may also benefit from a CC tag which will request the fix be automatically backported to the various stable kernel releases as well.
 
 The following is an example of a sign-off section with a few different tags:
 ~~~
