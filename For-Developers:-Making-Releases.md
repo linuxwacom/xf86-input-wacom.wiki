@@ -7,7 +7,7 @@ This section describes how to do a new xf86-input-wacom release. VERSION stands 
 1. Follow our wiki's [[installation instructions|https://github.com/linuxwacom/xf86-input-wacom/wiki/Building-The-Driver]] to build and install the driver from the tarball generated in the previous step. Verify that the new version shows in `~/.local/share/xorg/Xorg.0.log`.
 1. Tag the module: `git tag -m "xf86-input-wacom VERSION" -s xf86-input-wacom-VERSION`. This will ask for your gpg key to do a signed tag.
 1. Push to the remote: `git push origin master`
-1. Run the release script: `sh release.sh --github GITHUB_USER_NAME:GITHUB_KEY .` (note the '.' path). This script push the tag, generate and upload the tarballs to the remote, and generate an announcement. Run with `--dry-run` for testing purposes where needed. Also see below.
+1. Run the release script: `sh release.sh --github GITHUB_USER_NAME:GITHUB_KEY .` (note the '.' path). This script pushes the tag, generates and uploads the tarballs to the remote, and generates an announcement. Run with `--dry-run` for testing purposes where needed. Also see below.
 1. Edit the [[release announcement|https://github.com/linuxwacom/xf86-input-wacom/releases]] on Github, adding a few paragraphs which summarize the new features in this version. If this is an RC release, be sure to check the "This is a pre-release" item at the bottom of the page.
 1. Close all Github issues that were fixed in this release by setting the status to "closed-fixed" and posting the following message: "Fix available in xf86-input-wacom <version>"
 
