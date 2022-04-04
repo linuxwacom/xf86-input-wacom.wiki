@@ -10,7 +10,7 @@ The output is either a binary whose main function calls `wcm_run_tests` (e.g. th
 
 > Tip: Writing tests can be painful but they beat restarting X for quick input/output testing. Over time, the time spent writing tests pays off easily.
 
-Test cases can be "normal" functions that live alongside the rest of the logic in a file. They should be contained in the `#ifdef ENABLE_TESTS` block at the end of the file. Test case names should be prefixed with `test_` to make their function clear.
+Test cases can be "normal" functions that live alongside the rest of the logic in a file. They should be contained in the `#ifdef ENABLE_TESTS` block at the end of the file. Test case names should be prefixed with `test_` to make their purpose clear.
 
 The test function itself must set up the required environment and then call the actual functions to test. Afterwards, use `assert` to ensure the right values are returned:
 ~~~
