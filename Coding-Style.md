@@ -81,4 +81,4 @@ int allocate_and_copy(const struct foo *foos, int filter, char **data)
 }
 ~~~
 
-The aim for any function description is that anyone reading the comment should be able to [[write a test|Writing tests]] (link dead since 2011) against this function ''without ever looking at the function code.''
+The aim for any function description is that anyone reading the comment should be able to [[write a test|For Developers: Automated Testing]] against this function ''without ever looking at the function code.''
