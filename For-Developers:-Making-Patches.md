@@ -1,4 +1,4 @@
-If you have part participated in a Github project previously, please first read through Github's "[Contributing to projects|https://docs.github.com/en/get-started/quickstart/contributing-to-projects]" documentation. It provides an excellent introduction to the steps that you will need to take to get set up for making changes.
+If you have part participated in a Github project previously, please first read through Github's "[[Contributing to projects|https://docs.github.com/en/get-started/quickstart/contributing-to-projects]]" documentation. It provides an excellent introduction to the steps that you will need to take to get set up for making changes.
 
 Beyond these basics, we also recommend following practices when working with git:
 * Add an 'upstream' remote to the clone of your fork: `git remote add https://github.com/linuxwacom/xf86-input-wacom.git`
