@@ -31,6 +31,7 @@
   * [[For Developers: Automated Testing]]
   * [[For Developers: Submitting Patches]]
   * [[For Developers: Making Releases]]
+  * [[For Developers: Test suite]]
 
 # Support
 * [Mailing lists and Support](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
