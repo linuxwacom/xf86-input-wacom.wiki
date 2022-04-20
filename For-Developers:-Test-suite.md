@@ -1,0 +1,47 @@
+This page explains how to run the test suites that are part of the repository.
+
+At its simplest, the test suite can be invoked as part of the normal build process:
+
+```
+$ meson builddir
+$ ninja -C builddir
+$ ninja -C builddir test
+```
+
+While the test suite is also integrated with the autotools `make check` functionality, using meson is strongly recommended.
+
+## C-based Test suite
+
+The primary function of the C-based test suite is to add unit-tests to components of the code (e.g. helper functions). It is not an integration test suite, i.e. it does not verify the driver itself.
+
+The driver code itself has a number of these unit tests throughout the code that are conditionally enabled for the test suite. Assuming a meson build directory of `builddir`, these tests can be run directly:
+```
+$ export LD_LIBRARY_PATH=$PWD/builddir
+$ ./builddir/wacom-tests
+- running test_get_scroll_delta           SUCCCESS
+- running test_get_wheel_button           SUCCCESS
+- running test_common_ref                 SUCCCESS
+...
+```
+The test suite can be run through gdb.
+
+Adding new test is done by adding a `TEST_CASE(name)` function in the core driver code (i.e. in `src/`, `git grep` for examples). The tests are discovered by the test suite automatically. The test suite does not currently support filtering of tests but this could be added in the future if required.
+
+## Python-based Test suite
+
+The Python-based test suite is ideal for integration tests. It uses the GObject-based `libgwacom` helper library to expose the driver through Python's FFI. The test suite can be run directly via `pytest`. It requires permissions to create `/dev/uinput` devices and read from `/dev/input/event` nodes.
+
+```
+$ whoami
+root
+$ export GI_TYPELIB_PATH="$PWD/builddir:$GI_TYPELIB_PATH"
+$ export LD_LIBRARY_PATH="$PWD/builddir:$LD_LIBRARY_PATH"
+$ pytest -vv
+test/test_wacom.py::test_proximity PASSED                      [ 10%]
+test/test_wacom.py::test_relative_motion[NONE] PASSED          [ 20%]
+test/test_wacom.py::test_relative_motion[CW] PASSED            [ 30%]
+...  
+```
+The test suite employs `pytest`, see the [pytest documentation](https://docs.pytest.org/) for details. The most useful switch is `-k` to selectively run a test with the given substring (e.g. `pytest -vv -k test_proximity`).
+
+Most tests work by setting up a `Device` (based on a recording in `test/devices`) and a `Monitor` (to collect events). Raw evdev events are written to the uinput device and driver events are collected by the `Monitor` (e.g. motion, proximity, ...). Then the tests assert that the event sequence received matches expectations. See the `test/test_wacom.py` file for existing tests and `test/__init__.py` for the `Device` and `Monitor` classes.
