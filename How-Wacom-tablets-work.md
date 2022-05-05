@@ -1,9 +1,11 @@
-Last Modified March 2011
+Last Modified March 2011,  minor modifications in May 2022
 
-Wacom tablets are available in serial and USB configurations. They are also sold as embedded products in certain tablet PC's. I will cover all three types, but the serial case is the most straightforward, so we'll start there.
+Wacom tablets are available as external USB devices but also as embedded products in certain tablet PC's. In the past, Wacom also provided serial devices but this hasn't been the case for many years now. I will cover all three types, but the serial case is the most straightforward, so we'll start there.
 
 # Tablet types #
 ## Serial Tablets ##
+
+Note that as of version 1.0, the xf86-input-wacom driver no longer supports serial devices. 
 
 When a Wacom serial tablet is connected to a serial port, software can interact with it directly by opening the appropriate device, usually /dev/ttyS0. The xf86-input-wacom Wacom X driver does precisely this, and all stylus movements are converted into X input events for programs like the Gimp to turn into fluid brush strokes.
 
