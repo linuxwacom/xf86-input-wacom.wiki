@@ -25,7 +25,11 @@ $ ./builddir/wacom-tests
 ```
 The test suite can be run through gdb.
 
-Adding new test is done by adding a `TEST_CASE(name)` function in the core driver code (i.e. in `src/`, `git grep` for examples). The tests are discovered by the test suite automatically. The test suite does not currently support filtering of tests but this could be added in the future if required.
+### Adding tests to the C test suite
+
+As a general rule, to add a new test look at the existing tests and copy their behavior. Adding new test is done by adding a `TEST_CASE(name)` function in the core driver code (i.e. in `src/`, `git grep` for examples). The tests are discovered by the test suite automatically. The test suite does not currently support filtering of tests but this could be added in the future if required.
+
+The test suite itself is very simple, see the [wacom-test-suite.h](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.h) and [wacom-test-suite.c](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.c) files for the source.
 
 ## Python-based Test suite
 
@@ -43,5 +47,9 @@ test/test_wacom.py::test_relative_motion[CW] PASSED            [ 30%]
 ...  
 ```
 The test suite employs `pytest`, see the [pytest documentation](https://docs.pytest.org/) for details. The most useful switch is `-k` to selectively run a test with the given substring (e.g. `pytest -vv -k test_proximity`).
+
+## Adding tests to the Python test suite
+
+As a general rule, to add a new test look at the existing tests and copy their behavior.
 
 Most tests work by setting up a `Device` (based on a recording in `test/devices`) and a `Monitor` (to collect events). Raw evdev events are written to the uinput device and driver events are collected by the `Monitor` (e.g. motion, proximity, ...). Then the tests assert that the event sequence received matches expectations. See the `test/test_wacom.py` file for existing tests and `test/__init__.py` for the `Device` and `Monitor` classes.
