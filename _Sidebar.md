@@ -44,6 +44,7 @@
 * [[wdaemon]]
 * [[xorg.conf.d]]
 * [[Device Properties]]
+* [[Changing Drivers]]
 
 # Miscellaneous
 * [[Dependencies]]
