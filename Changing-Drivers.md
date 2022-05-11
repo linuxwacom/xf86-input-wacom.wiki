@@ -1,6 +1,8 @@
 The xf86-input-wacom driver is not the only X11 driver which can work with Wacom devices. The xf86-input-libinput driver may also work with these devices, though it offers very few configuration options and more limited application compatibility. While we do not usually recommend using xf86-input-libinput with Wacom hardware, it can sometimes be useful for working around a bug.
 
-To have the xf86-input-libinput driver take control of a specific device, you will need to create a new file named `/etc/X11/xorg.conf.d/99-wacom-override.conf` based on the following template. You will need to fill in the "${VID}:${PID}" with an appropriate value and then reboot.
+To have the xf86-input-libinput driver take control of a specific device, you will need to create a new file named `/etc/X11/xorg.conf.d/99-wacom-override.conf` based on the following template. You will need to fill in the "${VID}:${PID}" with an appropriate value and then reboot. You can then run `xsetwacom` to verify that the device is no longer known to our driver.
+
+To revert back to xf86-input-wacom, simply delete the file and reboot.
 
 ~~~
 # Wacom Override Template - force a device to use xf86-input-libinput
