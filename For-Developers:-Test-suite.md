@@ -33,14 +33,11 @@ The test suite itself is very simple, see the [wacom-test-suite.h](https://githu
 
 ## Python-based Test suite
 
-The Python-based test suite is ideal for integration tests. It uses the GObject-based `libgwacom` helper library to expose the driver through Python's FFI. The test suite can be run directly via `pytest`. It requires permissions to create `/dev/uinput` devices and read from `/dev/input/event` nodes.
+The Python-based test suite is ideal for integration tests. It uses the GObject-based `libgwacom` helper library to expose the driver through Python's FFI. The test suite can be run directly via `pytest`. It requires permissions to create `/dev/uinput` devices and read from `/dev/input/event` nodes as well as some environment variables to be set up correctly. The `wacom-test-env.sh` script does this automatically:
 
 ```
-$ whoami
-root
-$ export GI_TYPELIB_PATH="$PWD/builddir:$GI_TYPELIB_PATH"
-$ export LD_LIBRARY_PATH="$PWD/builddir:$LD_LIBRARY_PATH"
-$ pytest -vv
+$ sudo ./test/wacom-test-env.sh
+root@localhost $ pytest -vv
 test/test_wacom.py::test_proximity PASSED                      [ 10%]
 test/test_wacom.py::test_relative_motion[NONE] PASSED          [ 20%]
 test/test_wacom.py::test_relative_motion[CW] PASSED            [ 30%]
