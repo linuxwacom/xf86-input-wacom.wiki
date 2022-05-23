@@ -50,3 +50,11 @@ The test suite employs `pytest`, see the [pytest documentation](https://docs.pyt
 As a general rule, to add a new test look at the existing tests and copy their behavior.
 
 Most tests work by setting up a `Device` (based on a recording in `test/devices`) and a `Monitor` (to collect events). Raw evdev events are written to the uinput device and driver events are collected by the `Monitor` (e.g. motion, proximity, ...). Then the tests assert that the event sequence received matches expectations. See the `test/test_wacom.py` file for existing tests and `test/__init__.py` for the `Device` and `Monitor` classes.
+
+### Non-exhaustive set of libs to install to run meson builddir and the tests
+On Ubuntu:
+
+```
+sudo apt install libgirepository1.0-dev libevdev-dev cmake meson libglib2.0-dev
+pip3 install libevdev
+```
