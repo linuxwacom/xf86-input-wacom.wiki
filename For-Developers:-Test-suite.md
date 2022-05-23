@@ -56,5 +56,5 @@ On Ubuntu:
 
 ```
 sudo apt install libgirepository1.0-dev libevdev-dev cmake meson libglib2.0-dev
-pip3 install libevdev
+pip3 install libevdev pytest
 ```
