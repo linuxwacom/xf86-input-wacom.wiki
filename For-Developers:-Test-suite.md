@@ -55,6 +55,6 @@ Most tests work by setting up a `Device` (based on a recording in `test/devices`
 On Ubuntu:
 
 ```
-sudo apt install libgirepository1.0-dev libevdev-dev cmake meson libglib2.0-dev python3-pip
+sudo apt install libgirepository1.0-dev libevdev-dev cmake meson libglib2.0-dev python3-pip python-pytest
 pip3 install libevdev pytest
 ```
