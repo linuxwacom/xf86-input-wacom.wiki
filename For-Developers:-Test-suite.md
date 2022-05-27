@@ -58,3 +58,7 @@ On Ubuntu:
 sudo apt install libgirepository1.0-dev libevdev-dev cmake meson libglib2.0-dev python3-pip python-pytest
 pip3 install libevdev pytest
 ```
+pip packages should be installed as root because the tests are run as root. 
+
+I find it helpful to run pytest (as root) as follows
+`pytest -s -vv --log-level=DEBUG`
