@@ -29,7 +29,7 @@ The test suite can be run through gdb.
 
 As a general rule, to add a new test look at the existing tests and copy their behavior. Adding new test is done by adding a `TEST_CASE(name)` function in the core driver code (i.e. in `src/`, `git grep` for examples). The tests are discovered by the test suite automatically. The test suite does not currently support filtering of tests but this could be added in the future if required.
 
-The test suite itself is very simple, see the [wacom-test-suite.h](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.h) and [wacom-test-suite.c](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.c) files for the source.
+The test suite itself is very simple, see the [wacom-test-suite.h](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.h) and [wacom-test-suite.c](https://github.com/linuxwacom/xf86-input-wacom/blob/master/test/wacom-test-suite.c) files for the source. [[For Developers: Automated Testing]] has more information on how it all fits together.
 
 ## Python-based Test suite
 
