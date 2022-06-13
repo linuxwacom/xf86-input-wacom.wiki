@@ -45,6 +45,8 @@ test/test_wacom.py::test_relative_motion[CW] PASSED            [ 30%]
 ```
 The test suite employs `pytest`, see the [pytest documentation](https://docs.pytest.org/) for details. The most useful switch is `-k` to selectively run a test with the given substring (e.g. `pytest -vv -k test_proximity`).
 
+**On older distributions (e.g. Ubuntu 20.04) you must run `pytest-3` instead of `pytest`.** The `pytest` binary on those distributions may point to a Python 2.x-compatible version which throws syntax errors. See [this PR](https://github.com/linuxwacom/xf86-input-wacom/pull/277).
+
 ## Adding tests to the Python test suite
 
 As a general rule, to add a new test look at the existing tests and copy their behavior.
