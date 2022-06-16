@@ -5,7 +5,7 @@ At its simplest, the test suite can be invoked as part of the normal build proce
 ```
 $ meson builddir
 $ ninja -C builddir
-$ ninja -C builddir test
+$ sudo ninja -C builddir test
 ```
 
 While the test suite is also integrated with the autotools `make check` functionality, using meson is strongly recommended.
