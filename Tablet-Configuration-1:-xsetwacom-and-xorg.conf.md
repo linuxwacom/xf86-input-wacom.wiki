@@ -93,7 +93,7 @@ The following button values or assignments are the defaults.
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 1 1
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 2 2
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 3 3
-xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 4 4
+xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 8 4
 </pre>
 
 '''Since the defaults are not very illuminating the following contains a hodgepodge of possible Button assignments to illustrate the possibilities.  These assignments are just examples.'''
@@ -113,7 +113,7 @@ xsetwacom set "Wacom BambooFun 4x5 pad" Button 2 "key F12 "
 xsetwacom set "Wacom BambooFun 4x5 pad" AbsWheelDown "key ctrl shift s"
 xsetwacom set "Wacom BambooFun 4x5 pad" AbsWheelUp "key ctrl shift s"
 xsetwacom set "Wacom BambooFun 4x5 pad" Button 3 "key KP_Next"
-xsetwacom set "Wacom BambooFun 4x5 pad" Button 4 "key KP_Prior"
+xsetwacom set "Wacom BambooFun 4x5 pad" Button 8 "key KP_Prior"
 </pre>
 
 #### Intuos3 ####
@@ -122,32 +122,32 @@ Gimp pad button examples
 xsetwacom set "Wacom Intuos3 6x8 pad" Button 1 "key r"  # rectangular selections
 xsetwacom set "Wacom Intuos3 6x8 pad" Button 2 "key ctrl shift a"  # select none
 xsetwacom set "Wacom Intuos3 6x8 pad" Button 3 "key p"  # paintbrush
-xsetwacom set "Wacom Intuos3 6x8 pad" Button 4 "key tab"  # toggle docks
+xsetwacom set "Wacom Intuos3 6x8 pad" Button 8 "key tab"  # toggle docks
 xsetwacom set "Wacom Intuos3 6x8 pad" StripLeftDown "key minus"  # zoom out
 xsetwacom set "Wacom Intuos3 6x8 pad" StripLeftUp "key shift plus"  # zoom in
 
 xsetwacom set "Wacom Intuos3 6x8 pad" StripRightDown "key alt down"  # brush radius (must be mapped in GIMP)
 xsetwacom set "Wacom Intuos3 6x8 pad" StripRightUp "key alt up"
-xsetwacom set "Wacom Intuos3 6x8 pad" Button 5 "key shift control left"  # prev/next brush (must be mapped in GIMP; disables float)
-xsetwacom set "Wacom Intuos3 6x8 pad" Button 6 "key shift control right"
-xsetwacom set "Wacom Intuos3 6x8 pad" Button 7 "key ctrl shift e"  # fit Image in window
-xsetwacom set "Wacom Intuos3 6x8 pad" Button 8 "key F11"  # fullscreen
+xsetwacom set "Wacom Intuos3 6x8 pad" Button 9 "key shift control left"  # prev/next brush (must be mapped in GIMP; disables float)
+xsetwacom set "Wacom Intuos3 6x8 pad" Button 10 "key shift control right"
+xsetwacom set "Wacom Intuos3 6x8 pad" Button 11 "key ctrl shift e"  # fit Image in window
+xsetwacom set "Wacom Intuos3 6x8 pad" Button 12 "key F11"  # fullscreen
 </pre>
 Inkscape pad button examples
 <pre>
 Button 1 "key F2"  # Node Tool
 Button 2 "key h"  # Flip horizontal
 Button 3 "key F1"  # Selection tool
-Button 4 "key shift"
+Button 8 "key shift"
 StripLeftDown "key Prior"  # page up
 StripLeftUp "key Next"  # page down
 
 StripRightDown "key KP_Add"  # NumpadPlus
 StripRightUp "key KP_Subtract"  # NumpadMinus
-Button 5 "key F6"  # Pencil Tool
-Button 6 "key F8"  # Fill and Stroke Dialog
-Button 7 "key F9"  # Toggle View Mode
-Button 8 "key F12"  # Layers Dialog
+Button 9 "key F6"  # Pencil Tool
+Button 10 "key F8"  # Fill and Stroke Dialog
+Button 11 "key F9"  # Toggle View Mode
+Button 12 "key F12"  # Layers Dialog
 </pre>
 
 #### Intuos4 ####
@@ -155,17 +155,17 @@ Button 8 "key F12"  # Layers Dialog
 <pre>
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 2 "key ctrl"
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 3 "key alt"
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 4 "key shift"
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 5 "key ctrl alt shift o"  # Gimp brush down
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 8 "key shift"
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 9 "key ctrl alt shift o"  # Gimp brush down
 
 xsetwacom set "Wacom Intuos4 6x9 pad" AbsWheelDown "key shift plus"
 xsetwacom set "Wacom Intuos4 6x9 pad" Button 1 "key 1"  # button inside touchring, zoom 100%
 xsetwacom set "Wacom Intuos4 6x9 pad" AbsWheelUp "key minus"
 
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 6 "key ctrl alt shift p"  # Gimp brush up
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 7 "key backspace"
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 8 "key ctrl s"  # save
-xsetwacom set "Wacom Intuos4 6x9 pad" Button 9 "key ctrl z"  # Undo in Gimp
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 10 "key ctrl alt shift p"  # Gimp brush up
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 11 "key backspace"
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 12 "key ctrl s"  # save
+xsetwacom set "Wacom Intuos4 6x9 pad" Button 13 "key ctrl z"  # Undo in Gimp
 </pre>
 
 ### Intuos 5 ####
@@ -194,13 +194,13 @@ xsetwacom set "Wacom Cintiq 21UX2 pad" StripLeftUp "key shift plus"  # zoom in
 xsetwacom set "Wacom Cintiq 21UX2 pad" Button 1 "key r"  # rectangular selections
 xsetwacom set "Wacom Cintiq 21UX2 pad" Button 2 "key ctrl shift a"  # select none
 xsetwacom set "Wacom Cintiq 21UX2 pad" Button 3 "key p"  # paintbrush
-xsetwacom set "Wacom Cintiq 21UX2 pad" Button 4 "key tab"  # toggle docks
+xsetwacom set "Wacom Cintiq 21UX2 pad" Button 8 "key tab"  # toggle docks
 xsetwacom set "Wacom Cintiq 21UX2 pad" AbsWheelDown "key shift plus"
 xsetwacom set "Wacom Cintiq 21UX2 pad" AbsWheelUp "key minus"
-xsetwacom set "Wacom Cintiq 21UX2 pad" Button 5 "key shift control left"  # prev/next brush (must be mapped in GIMP)
-xsetwacom set "Wacom Cintiq 21UX2 pad" Button 6 "key shift control right" 
-xsetwacom set "Wacom Cintiq 21UX2 pad" Button 7 "key ctrl shift e"  #  fit Image in window
-xsetwacom set "Wacom Cintiq 21UX2 pad" Button 8 "key F11"  # fullscreen
+xsetwacom set "Wacom Cintiq 21UX2 pad" Button 9 "key shift control left"  # prev/next brush (must be mapped in GIMP)
+xsetwacom set "Wacom Cintiq 21UX2 pad" Button 10 "key shift control right" 
+xsetwacom set "Wacom Cintiq 21UX2 pad" Button 11 "key ctrl shift e"  #  fit Image in window
+xsetwacom set "Wacom Cintiq 21UX2 pad" Button 12 "key F11"  # fullscreen
 
 xsetwacom set "Wacom Cintiq 21UX2 pad" StripRightDown "key alt down"  # brush radius (must be mapped in GIMP)
 xsetwacom set "Wacom Cintiq 21UX2 pad" StripRightUp "key alt up"
@@ -241,7 +241,7 @@ xsetwacom set "Wacom BambooFun 2FG 4x5 Finger touch" TapTime 220
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 1 "key ctrl t"  # key combination for toggle touch script
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 2 "key backspace"
 xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 3 3  # right mouse click
-xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 4 1  # left mouse click
+xsetwacom set "Wacom BambooFun 2FG 4x5 Finger pad" Button 8 1  # left mouse click
 </pre>
 In the sample script above the "device names" were used because they don't change with hot plugging.  The ID # can be used for convience when using a get or set command during a session.  However it can change after a hot plug of the tablet or another usb device.
 
@@ -280,7 +280,7 @@ xsetwacom set "$PAD" Button 2 "key p"  # Paintbrush
 xsetwacom set "$PAD" AbsWheelDown "key minus"  # Zoom out
 xsetwacom set "$PAD" AbsWheelUp "key shift plus"  # Zoom in
 xsetwacom set "$PAD" Button 3 "key a"  # Airbrush
-xsetwacom set "$PAD" Button 4 "key control z"  # Undo
+xsetwacom set "$PAD" Button 8 "key control z"  # Undo
 </pre>
 >Tip: Europeans should use ''"key plus"'' for Zoom in.
 Call it Gimp_Profile.sh or .Gimp_Profile.sh (or whatever you prefer) and Save.  Remember you have to make the profile script executable.
@@ -307,7 +307,7 @@ xsetwacom set "$PAD" Button 2 "key F1"  # Selection tool
 xsetwacom set "$PAD" AbsWheelDown "key minus"  # Zoom out
 xsetwacom set "$PAD" AbsWheelUp "key shift plus"  # Zoom in
 xsetwacom set "$PAD" Button 3 "key F9"  # Toggle view mode
-xsetwacom set "$PAD" Button 4 "key ctrl z"  # Undo
+xsetwacom set "$PAD" Button 8 "key ctrl z"  # Undo
 </pre>
 >>Tip: You can also add a notification to your script if your distribution supports libnotify.  For example to install libnotify in Ubuntu <code>sudo apt-get install libnotify-bin</code>; in Fedora <code>su -c "yum install libnotify"</code>.  Then as the last line of the script add <code>notify-send -t 1500 "Gimp Profile Ran"</code>, choosing the appropriate name for the profile.
 Call it Inkscape_Profile.sh or .Inkscape_Profile.sh then Save and make it executable.
@@ -328,6 +328,3 @@ Entering ''man wacom'' in a terminal will bring up the Options you can enter int
 In ''xorg.conf.d'' you may not be able to configure dependent devices, depending on your X server version.  However hot plugging is supported.  To configure your devices you add a 52-wacom-options.conf file to /etc/X11/xorg.conf.d and add the Options to it.  See '''[[Xorg.conf.d]]''' for detailed explanation and examples on how to use it.
 
 In your ''xorg.conf'' you can configure dependent devices but your configuration will likely not last through a hotplug.  Start entering your Options for each input tool below the last Option line you use from the [[example xorg.conf|Configuring-X#static-xorgconf-setup]] in your xorg.conf.  Unless you use the Nvidia binary video driver you are likely not to have an xorg.conf and would need to create one.  Locate it in /etc/X11 as /etc/X11/xorg.conf.  When you use a xorg.conf remember the "device names" in ''xinput list'' will be stylus, eraser, cursor, touch, and pad, depending on your input tools.
-
-
-
