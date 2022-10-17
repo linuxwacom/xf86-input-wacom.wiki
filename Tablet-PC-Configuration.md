@@ -495,3 +495,14 @@ xsetwacom set "N-Trig Pen stylus" Button3 "2"  # middle mouse click; Button3 onl
 
 ## Developed with brettpim & markginter24 @ Ubuntu forums
 </pre>
+
+## AES Devices
+Many users notice that their AES pen does not send a right-click event from either of the two buttons by default. This may not be expected, especially if users have previous experience with Windows or Wacom's peripheral tablets. The default behavior for AES pens in Linux is for the lower pen button to send a middle-click event and for the upper button to switch the pen into "erase" mode. To get a right-click event from the pen, you have two different options.
+
+The first option is to re-configure the lower button to send right-click instead of middle-click. This option preserves the ability to erase but removes the ability for the pen to middle-click. The following command can be executed to apply this configuration. The `TabletPCButton` option can also be configured on or off to allow the right-click to occur whenever the button is pressed or only when the button is pressed while the pen is tapped.
+
+    $ xsetwacom set <stylus_id> button 2 +3
+
+The second option is to re-configure the upper button to send a right-click event. This option interferes with the ability to erase but allows both right- and middle-click. Because the upper button changes the pen mode rather than sending a button event that we can remap the command works a little differently. It instructs the driver to send a right-click event when the pen is tapped while the erase button is held. The `TabletPCButton` option does not affect how this command works; the right-click can *only* be sent while the button is held and pen tapped.
+
+    $ xsetwacom set <eraser_id> button 1 +3
