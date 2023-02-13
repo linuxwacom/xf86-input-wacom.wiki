@@ -33,9 +33,6 @@
   * [[For Developers: Making Releases]]
   * [[For Developers: Test suite]]
 
-# Support
-* [Mailing lists and Support](https://github.com/linuxwacom/input-wacom/wiki/Mailing-lists-and-Support)
-
 # Advanced
 * [[Area mapping]]
 * [[Button action properties]]
