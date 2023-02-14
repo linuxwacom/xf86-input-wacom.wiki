@@ -1,9 +1,11 @@
+# Intro and the Future of xf86-input-wacom
+  * [[Home]]
+  * [[Wayland]]
+  * [[Wayland and Wacom devices]]
 # Guides
 * [[Building The Driver]]
 * **Tablet Operation**
   * [[AES Bluetooth Button]]
-  * [[Wayland]]
-  * [[Wayland and Wacom devices]]
   * [[xsetwacom]]
 * **Tips & Tricks**
   * [[Adjusting Display Settings]]
