@@ -5,8 +5,9 @@
 * [[Building The Driver]]
 * **Tablet Operation**
   * [[GNOME 3 Tablet Configuration]]
-  * [[xsetwacom]]
   * [[AES Bluetooth Button]]
+* **xsetwacom**
+  * [[xsetwacom]]
 * **Tips & Tricks**
   * [[Adjusting Display Settings]]
   * [[Dual and Multi Monitor Set Up]]
