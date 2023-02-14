@@ -5,6 +5,8 @@ The GNOME 3 desktop has native support for configuring Wacom tablets. The GNOME 
 * Button / ExpressKey mapping
 * Left-handed orientation
 
+If you find that you need to access these settings manually, please continue on. 
+
 GNOME stores settings in its `dconf` database which can be edited either with the `gsettings` CLI program or the `dconf-editor` GUI. The location of settings has varied over time:
 
 * **GNOME < 3.6**
