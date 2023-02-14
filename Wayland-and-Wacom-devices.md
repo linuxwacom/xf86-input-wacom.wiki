@@ -1,3 +1,5 @@
+Hidden: removed from menu bar Feb 2022
+
 Overview:
 ---------
 Wayland is the technical term for a display server protocol. Wayland is also used loosely to refer to the project in general and the transition away from the Xorg rendering system and many of its legacy components.
