@@ -13,10 +13,11 @@
   * [[Consumer Tablet ExpressKey Mapping Issue]]
   * [[Dual and Multi Monitor Set Up]]
   * [[Dual and Multi Monitor Set Up II]]
+  * [[Rotation]]
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-  * [[Rotation]]
+
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
   * [[Tablet PC Configuration]]
