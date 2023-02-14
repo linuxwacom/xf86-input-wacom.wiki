@@ -5,6 +5,7 @@
 * [[Building The Driver]]
 * **Tablet Operation**
   * [[AES Bluetooth Button]]
+  * [[GNOME 3 Tablet Configuration]]
   * [[xsetwacom]]
 * **Tips & Tricks**
   * [[Adjusting Display Settings]]
@@ -16,7 +17,6 @@
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
   * [[Tablet Configuration 2: Example scripts]]
-  * [[Tablet Configuration 3: GNOME 3]]
   * [[Tablet PC Configuration]]
 * **Debugging**
   * [[Consumer Tablet ExpressKey Mapping Issue]]
