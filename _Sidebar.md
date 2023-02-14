@@ -2,7 +2,6 @@
 * [[Building The Driver]]
 * **Tablet Operation**
   * [[AES Bluetooth Button]]
-  * [[Multitouch]]
   * [[Wayland]]
   * [[Wayland and Wacom devices]]
   * [[xsetwacom]]
@@ -51,3 +50,4 @@
 * [[History]]
 * [[Gestures]]
 * [[USB Tablets with Touch]]
+* [[Multitouch]]
