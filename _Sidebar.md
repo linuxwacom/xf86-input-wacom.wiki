@@ -11,10 +11,10 @@
   * [[xsetwacom example scripts]]
   * [[Consumer Tablet ExpressKey Mapping Issue]]
   * [[Dual and Multi Monitor Set Up]]
+  * [[Dual and Multi Monitor Set Up II]]
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-  * [[Dual and Multi Monitor Set Up II]]
   * [[External Applications]]
   * [[FAQ]]
   * [[Rotation]]
