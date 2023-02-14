@@ -8,6 +8,7 @@
   * [[AES Bluetooth Button]]
 * **xsetwacom**
   * [[xsetwacom]]
+  * [[xsetwacom example scripts]]
 * **Tips & Tricks**
   * [[Adjusting Display Settings]]
   * [[Dual and Multi Monitor Set Up]]
@@ -17,7 +18,6 @@
   * [[Rotation]]
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
-  * [[xsetwacom example scripts]]
   * [[Tablet PC Configuration]]
 * **Debugging**
   * [[Consumer Tablet ExpressKey Mapping Issue]]
