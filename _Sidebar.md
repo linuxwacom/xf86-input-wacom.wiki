@@ -16,10 +16,9 @@
   * [[Dual and Multi Monitor Set Up II]]
   * [[Rotation]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
+  * [[Tablet PC Configuration]]
 * **External Utilities**
   * [[Adjusting Display Settings]]
-* **Tips & Tricks**
-  * [[Tablet PC Configuration]]
 * **Debugging**
   * [[Debugging]]
   * [[Known Issues]]
