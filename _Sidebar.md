@@ -1,7 +1,7 @@
 # Guides
 * [[Building The Driver]]
 * **Tablet Operation**
-  * [[Bluetooth Button]]
+  * [[AES Bluetooth Button]]
   * [[Gestures]]
   * [[Multitouch]]
   * [[Wayland]]
