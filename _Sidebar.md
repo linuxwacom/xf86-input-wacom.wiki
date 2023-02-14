@@ -48,3 +48,4 @@
 * [[How Wacom tablets work]]
 * [[USB Tablets with Touch]]
 * [[xinput]]
+* [[History]]
