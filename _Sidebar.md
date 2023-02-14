@@ -1,7 +1,6 @@
 # Intro and the Future of xf86-input-wacom
   * [[Home]]
   * [[Wayland]]
-  * [[Wayland and Wacom devices]]
 # Guides
 * [[Building The Driver]]
 * **Tablet Operation**
