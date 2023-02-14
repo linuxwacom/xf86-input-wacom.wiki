@@ -1,4 +1,4 @@
-This document is a guide for adjusting the display settings (e.g. brightness, color temperature, and colorspace) on newer Cintiq devices which do not have on-screen controls. Adjusting display settings may be required to match the monitor to your environment or as a preliminary step of the [[color calibration]] process.
+This document is a guide for adjusting the display settings (e.g. brightness, color temperature, and colorspace) on newer Cintiq devices which do not have on-screen controls. Adjusting display settings may be required to match the monitor to your environment or as a preliminary step of the color calibration process.
 
 
 # Software
