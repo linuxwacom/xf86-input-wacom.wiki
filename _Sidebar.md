@@ -11,11 +11,11 @@
 * **xsetwacom**
   * [[xsetwacom]]
   * [[xsetwacom example scripts]]
-  * [[Consumer Tablet ExpressKey Mapping Issue]]
   * [[Dual and Multi Monitor Set Up]]
   * [[Dual and Multi Monitor Set Up II]]
   * [[Rotation]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
+  * [[Consumer Tablet ExpressKey Mapping Issue]]
   * [[Tablet PC Configuration]]
 * **External Utilities**
   * [[Adjusting Display Settings]]
