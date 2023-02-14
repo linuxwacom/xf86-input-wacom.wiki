@@ -1,5 +1,3 @@
-[[previous: Example scripts|Tablet Configuration 2: Example scripts]]
-
 ## GNOME 3 ##
 The GNOME 3 desktop has native support for configuring Wacom tablets. The GNOME Control Center provides the ability to adjust various settings:
 * Monitor mapping
