@@ -6,6 +6,7 @@
 * [[Building The Driver]]
 * **Tablet Operation**
   * [[GNOME 3 Tablet Configuration]]
+  * [[Tablet Configuration Basics]]
   * [[AES Bluetooth Button]]
 * **xsetwacom**
   * [[xsetwacom]]
@@ -18,7 +19,6 @@
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-  * [[Tablet Configuration 0]]
   * [[Tablet PC Configuration]]
 * **Debugging**
   * [[Debugging]]
