@@ -1,9 +1,3 @@
-[[previous: xsetwacom and xorg.conf|Tablet Configuration 1: xsetwacom and xorg.conf]] || [[next: Tablet Configuration 3: GNOME 3|Tablet Configuration 3: GNOME 3]]
-
-This page is for model specific configuration issues & tips.
-
-The LWP project welcomes additions to its mediawiki so please join in if you have contributions.
-
 Currently xf86-input-wacom does not have a configuration gui like linuxwacom's Wacom Control Panel (wacomcpl).  However since '''wacomcpl''' stored its settings as a [[xsetwacom]] script in '''.xinitrc''' we can at least duplicate the .xinitrc, calling it say '''.xsetwacom.sh'''.  '''These are a temporary hack''' while we wait on a replacement for wacomcpl, see [[Graphical Configuration Tools|External-Applications#graphical-configuration-tools]].
 
 Below is a set of sample scripts for various tablets.  If yours is not among them noticed there is a high degree of overlap.  They're all Wacom tablets after all.  So it should be relatively straight forward to assemble one for your tablet.  While doing things this way may seem a little strange at first you'll find yourself quickly adapting.  And this allows you some of the finer control over your tablet's features wacomcpl gave you.
