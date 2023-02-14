@@ -1,6 +1,7 @@
 # Intro and the Future of xf86-input-wacom
   * [[Home]]
   * [[Wayland]]
+  * [[FAQ]]
 # Guides
 * [[Building The Driver]]
 * **Tablet Operation**
@@ -15,7 +16,6 @@
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-  * [[FAQ]]
   * [[Rotation]]
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
