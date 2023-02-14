@@ -9,6 +9,7 @@
 * **xsetwacom**
   * [[xsetwacom]]
   * [[xsetwacom example scripts]]
+  * [[Consumer Tablet ExpressKey Mapping Issue]]
 * **Tips & Tricks**
   * [[Adjusting Display Settings]]
   * [[Dual and Multi Monitor Set Up]]
@@ -20,7 +21,6 @@
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
   * [[Tablet PC Configuration]]
 * **Debugging**
-  * [[Consumer Tablet ExpressKey Mapping Issue]]
   * [[Debugging]]
   * [[Known Issues]]
   * [[Pen Wear]]
