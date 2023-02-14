@@ -16,7 +16,7 @@
   * [[Rotation]]
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
-  * [[Tablet Configuration 2: Example scripts]]
+  * [[xsetwacom example scripts]]
   * [[Tablet PC Configuration]]
 * **Debugging**
   * [[Consumer Tablet ExpressKey Mapping Issue]]
