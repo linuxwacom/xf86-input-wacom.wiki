@@ -17,7 +17,6 @@
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-
   * [[Tablet Configuration 0]]
   * [[Tablet Configuration 1: xsetwacom and xorg.conf]]
   * [[Tablet PC Configuration]]
