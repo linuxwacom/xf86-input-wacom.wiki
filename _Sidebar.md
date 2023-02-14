@@ -45,9 +45,9 @@
 # Miscellaneous
 * [[Dependencies]]
 * [[How Wacom tablets work]]
-* [[USB Tablets with Touch]]
 * [[xinput]]
 
 # Historical Information
 * [[History]]
 * [[Gestures]]
+* [[USB Tablets with Touch]]
