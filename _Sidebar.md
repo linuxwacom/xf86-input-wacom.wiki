@@ -15,7 +15,6 @@
 * **External Utilities**
   * [[Adjusting Display Settings]]
 * **Tips & Tricks**
-  * [[External Applications]]
   * [[FAQ]]
   * [[Rotation]]
   * [[Tablet Configuration 0]]
@@ -54,3 +53,4 @@
 * [[Gestures]]
 * [[USB Tablets with Touch]]
 * [[Multitouch]]
+* [[External Applications]]
