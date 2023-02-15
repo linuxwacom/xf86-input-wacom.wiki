@@ -1,5 +1,3 @@
-[[next: xsetwacom and xorg.conf|Tablet Configuration 1: xsetwacom and xorg.conf]]
-
 This page details the general process of setting up your tablet to your needs. Many of the steps will have links to more detailed instructions if you are interested in knowing more.
 
 ## Configuration of Your Tablet ##
