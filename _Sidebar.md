@@ -4,7 +4,7 @@
   * [[FAQ]]
 # Guides
 * **Building The Driver**
-* [[Building The Driver]]
+  * [[Building The Driver]]
 * **Tablet Operation**
   * [[GNOME 3 Tablet Configuration]]
   * [[Tablet Configuration Basics]]
