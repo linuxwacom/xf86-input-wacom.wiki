@@ -1,5 +1,3 @@
-[[previous: Intro|Tablet Configuration 0]] || [[next: Example scripts|Tablet Configuration 2: Example scripts]]
-
 This page shows you how to assemble a runtime or static configuration for a specific tablet or tablet PC model.  Additionally it demonstrates how to create profiles for various applications.
 
 Currently xf86-input-wacom has both a GNOME and a KDE configuration GUI, see [[Graphical Configuration Tools|External-Applications#graphical-configuration-tools]].  ''If you know of another configuration GUI please notify us of it.''  The GUI appropriate to your Desktop may satisfy all of your configuration needs.
