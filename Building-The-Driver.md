@@ -13,7 +13,6 @@ The easiest (and recommended) way to get support for Wacom hardware is to instal
 | Adélie                  | `sudo apk add xf86-input-wacom`                                        |
 
 ## Building from Source ##
-> **See also:** [[Dependencies|Dependencies]]
 
 There is also the option of building and installing the driver from source. Before doing so, you'll need to install a number of build dependencies. Use the appropriate command below:
 
