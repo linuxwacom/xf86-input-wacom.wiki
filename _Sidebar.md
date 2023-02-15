@@ -8,6 +8,7 @@
   * [[GNOME 3 Tablet Configuration]]
   * [[Tablet Configuration Basics]]
   * [[AES Bluetooth Button]]
+  * [[How Wacom tablets work]]
 * **xsetwacom**
   * [[xsetwacom]]
   * [[xsetwacom example scripts]]
@@ -42,9 +43,6 @@
 * [[xorg.conf.d]]
 * [[Device Properties]]
 * [[Changing Drivers]]
-
-# Miscellaneous
-* [[How Wacom tablets work]]
 
 # Historical Information
 * [[History]]
