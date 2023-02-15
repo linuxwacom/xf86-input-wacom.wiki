@@ -24,6 +24,7 @@
   * [[xinput]]
 * **Debugging**
   * [[Debugging]]
+  * [[Gathering system information]]
   * [[Known Issues]]
   * [[Pen Wear]]
   * [[Troubleshooting]]
