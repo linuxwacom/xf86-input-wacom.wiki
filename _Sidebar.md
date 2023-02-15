@@ -43,7 +43,6 @@
 * [[Changing Drivers]]
 
 # Miscellaneous
-* [[Dependencies]]
 * [[How Wacom tablets work]]
 * [[xinput]]
 
