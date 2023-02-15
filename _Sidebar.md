@@ -19,6 +19,7 @@
   * [[Tablet PC Configuration]]
 * **External Utilities**
   * [[Adjusting Display Settings]]
+  * [[xinput]]
 * **Debugging**
   * [[Debugging]]
   * [[Known Issues]]
@@ -44,7 +45,6 @@
 
 # Miscellaneous
 * [[How Wacom tablets work]]
-* [[xinput]]
 
 # Historical Information
 * [[History]]
