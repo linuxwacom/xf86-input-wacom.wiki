@@ -2,17 +2,13 @@
 
 There are a few methods to help you determine if you are running a Wayland environment or an Xorg environment.
 * The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE).
-* More specifically the tool xiswayland (optionally with the --verbose argument) can help you determine whether the X server in use is Xwayland.
+* More specifically, the tool xiswayland (optionally with the --verbose argument) can help you determine whether the X server in use is Xwayland.
 
-### Why linuxwacom and xf86-input-wacom? ###
-xf86-input-wacom was created as a fork of [linuxwacom](http://web.archive.org/web/20171211162648/http://linuxwacom.sourceforge.net/index_old.php) for the following reasons:
+### What is libinput? ###
 
-* linuxwacom has collected some amount of cruft over the years, including some amount of ifdefs that attempt to support every X server version since XFree86-4.
-* xf86-input-wacom is an X11-only driver, the kernel driver is not part of xf86-input-wacom.
+In Wayland enviroments, libinput provides the functionality previously provided by xf86-input-wacom. Please see [[Wayland]] for more information.
 
-xf86-input-wacom is the preferred driver for X Servers 1.7 and later. linuxwacom will <b>not</b> compile against these servers without additional patches.
-
-### Which devices are supported? ###
+### Which devices are supported by xf86-input-wacom? ###
 
 See the [Device IDs](https://github.com/linuxwacom/input-wacom/wiki/Device-IDs) page.
 
