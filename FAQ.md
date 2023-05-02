@@ -2,11 +2,11 @@
 
 There are a few methods to help you determine if you are running a Wayland environment or an Xorg environment.
 * The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE).
-* More specifically, the tool [xiswayland](https://www.freedesktop.org/wiki/Software/libinput/) can help you determine whether the X server in use is Xwayland. Please note, xiswayland has the optional flag "`--verbose`" available.
+* More specifically, the tool [xiswayland](https://gitlab.freedesktop.org/xorg/app/xisxwayland) can help you determine whether the X server in use is Xwayland. Please note, xiswayland has the optional flag "`--verbose`" available.
 
 ### What is libinput? ###
 
-In Wayland enviroments, libinput provides the functionality previously provided by xf86-input-wacom. Please see [[Wayland]] for more information.
+In Wayland enviroments, [libinput](https://www.freedesktop.org/wiki/Software/libinput/) provides the functionality previously provided by xf86-input-wacom. Please see [[Wayland]] for more information.
 
 ### Which devices are supported by xf86-input-wacom? ###
 
