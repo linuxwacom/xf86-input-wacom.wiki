@@ -2,7 +2,7 @@
 
 There are a few methods to help you determine if you are running a Wayland environment or an Xorg environment.
 * The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE).
-* More specifically, the tool [xiswayland](https://www.freedesktop.org/wiki/Software/libinput/) (optionally with the --verbose argument) can help you determine whether the X server in use is Xwayland.
+* More specifically, the tool [xiswayland](https://www.freedesktop.org/wiki/Software/libinput/) can help you determine whether the X server in use is Xwayland. Please note, xiswayland has the optional flag "`--verbose`" available.
 
 ### What is libinput? ###
 
