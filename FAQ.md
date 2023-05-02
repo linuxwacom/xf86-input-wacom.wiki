@@ -1,6 +1,8 @@
 ### How can I determine which environment I am running under (Xorg or Wayland)? ###
 
-There are a few methods to help you determine if you are running a Wayland environment or an Xorg environment. The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE). More specifically the tool xiswayland (optionally with the --verbose argument) can help you determine whether the X server in use is Xwayland.
+There are a few methods to help you determine if you are running a Wayland environment or an Xorg environment.
+* The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE).
+* More specifically the tool xiswayland (optionally with the --verbose argument) can help you determine whether the X server in use is Xwayland.
 
 ### Why linuxwacom and xf86-input-wacom? ###
 xf86-input-wacom was created as a fork of [linuxwacom](http://web.archive.org/web/20171211162648/http://linuxwacom.sourceforge.net/index_old.php) for the following reasons:
