@@ -4,7 +4,7 @@ There are a few methods to help you determine if you are running a Wayland envir
 * The environmental variable $XDG_SESSION_TYPE will let you know the basic type of your environment ($echo $XDG_SESSION_TYPE).
 * More specifically, the tool [xiswayland](https://gitlab.freedesktop.org/xorg/app/xisxwayland) can help you determine whether the X server in use is Xwayland. Please note, xiswayland has the optional flag "`--verbose`" available.
 
-### How do I change between Xorg and Wayland?" ###
+### How do I change between Xorg and Wayland? ###
 
 Many Linux-based login screens have a small settings icon in the bottom right corner for choosing your graphics environment. 
 
