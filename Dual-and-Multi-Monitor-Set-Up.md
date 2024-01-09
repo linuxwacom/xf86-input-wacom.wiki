@@ -62,40 +62,15 @@ For example:
 <pre>xinput list-props "Wacom BambooFun 2FG 6x8 Pen stylus"</pre>
 This will give an output that contains your current 'Coordinate Transformation Matrix' for the device as the X server sees it.
 <pre>Coordinate Transformation Matrix (123):	1.000000, 0.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000, 0.000000, 1.000000</pre>
-Now let's do a quick overview of the math involved.  Notice that while it is an Identity matrix,
-<math>
-\bigl( \begin{smallmatrix}
-1 & 0 & 0 \\
-0 & 1 & 0 \\
-0 & 0 & 1 \\
-\end{smallmatrix} \bigr)
-</math>
-which has the effect of multiplying by 1, or in other words no transformation, the addition of a third vector value (beyond X & Y) makes it an affine transformation with homogeneous coordinates.  We need to determine the transform matrix appropriate to the monitor you want to place the device on.
+Now let's do a quick overview of the math involved.  Notice that while it is an Identity matrix, <!-- \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} --><img src="images/identity-matrix.svg"/> which has the effect of multiplying by 1, or in other words no transformation, the addition of a third vector value (beyond X & Y) makes it an affine transformation with homogeneous coordinates.  We need to determine the transform matrix appropriate to the monitor you want to place the device on.
 
 What we will do with the transform is translate the currently assigned pixel coordinate vector X,Y of your tablet device to a new pixel coordinate vector X',Y'.
 
 The numbers in the X server "Coordinate Transformation Matrix" are a 3x3 matrix read out row by row.  Using an affine transformation means translation can be expressed with matrix multiplication.  The equation we are looking at is in the form of:
 
 <center>
-<math>
-\begin{pmatrix}
-x' \\
-y' \\
-1  \\
-\end{pmatrix}
-= 
-\begin{pmatrix}
-c0 & c1 & c2 \\
-c3 & c4 & c5 \\
-c6 & c7 & c8 \\
-\end{pmatrix}
-
-\begin{pmatrix}
-x \\
-y \\
-w \\
-\end{pmatrix}
-</math>
+<!-- \begin{pmatrix} x' \\ y' \\ 1 \\ \end{pmatrix} = \begin{pmatrix} c_0 & c_1 & c_2 \\ c_3 & c_4 & c_5 \\ c_6 & c_7 & c_8 \\ \end{pmatrix} \begin{pmatrix} x \ y \ w \ \end{pmatrix} -->
+<img src="images/affine-transform.svg"/>
 </center>
 
 The third vector value w (the row) 0 0 1, with c8 or w always equal to 1, is what makes it affine.
@@ -103,13 +78,8 @@ The third vector value w (the row) 0 0 1, with c8 or w always equal to 1, is wha
 The associated linear equations would be:
 
 <center>
-<math>
-\begin{align}
-x' & = & (c0x + c1y + c2) / w'\\
-y' & = & (c3x + c4y + c5) / w'\\
-w' & = & (c6x + c7y + c8) = 1\\
-\end{align}
-</math>
+<!-- x' & = & (c_0x + c_1y + c_2) / w'\\ y' & = & (c_3x + c_4y + c_5) / w'\\ w' & = & (c_6x + c_7y + c_8) = 1 -->
+<img src="images/affine-equations.svg"/>
 </center>
 
 
