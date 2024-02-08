@@ -1,1 +1,1 @@
-bruh moment why can I edit this lol
+xf86-input-wacom wiki
