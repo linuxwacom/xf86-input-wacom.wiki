@@ -12,6 +12,33 @@ Many Linux-based login screens have a small settings icon in the bottom right co
 
 In Wayland enviroments, [libinput](https://www.freedesktop.org/wiki/Software/libinput/) provides the functionality previously provided by xf86-input-wacom. Please see [[Wayland]] for more information.
 
+For those who want to configure the tablet/tools directly from libinput, please check out the [Configuration options](https://wayland.freedesktop.org/libinput/doc/latest/configuration.html). The [Troubleshooting](https://wayland.freedesktop.org/libinput/doc/latest/troubleshooting.html) page is also helpful, especially if you want to disable the touch function of your [tablet](https://wayland.freedesktop.org/libinput/doc/latest/ignoring-devices.html). Below are a few rules that disable touch events for Wacom specific devices:
+
+1. ignore-wacom-touchpad.rules (ignore touch events of Intuos Pro Small)
+
+ACTION!="remove", KERNEL=="event[0-9]*", \
+   ENV{ID_VENDOR_ID}=="056a", \
+   ENV{ID_MODEL_ID}=="0392", \
+   ENV{ID_INPUT_TOUCHPAD}=="1" \
+   ENV{LIBINPUT_IGNORE_DEVICE}="1"
+
+2. ignore-wacom-touchscreen.rules (ignore touch events for Cintiq Pro 16)
+
+ACTION!="remove", KERNEL=="event[0-9]*", \
+   ENV{ID_VENDOR_ID}=="056a", \
+   ENV{ID_MODEL_ID}=="0353", \
+   ENV{ID_INPUT_TOUCHSCREEN}=="1" \
+   ENV{LIBINPUT_IGNORE_DEVICE}="1"
+
+3. ignore-all-wacom-touchpad.rules (ignore touch events for all opaque tablets)
+
+ACTION!="remove", KERNEL=="event[0-9]*", \
+   ENV{ID_VENDOR_ID}=="056a", \
+   ENV{ID_INPUT_TOUCHPAD}=="1" \
+   ENV{LIBINPUT_IGNORE_DEVICE}="1"
+
+NOTE: The "==" means a test and "=" means an assignment. Please make your rules have the correct signs. Misuse of those two signs could disable your input devices!
+
 ### Which devices are supported by xf86-input-wacom? ###
 
 See the [Device IDs](https://github.com/linuxwacom/input-wacom/wiki/Device-IDs) page.
