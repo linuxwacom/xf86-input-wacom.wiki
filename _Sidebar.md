@@ -45,6 +45,7 @@
 * [[xorg.conf.d]]
 * [[Device Properties]]
 * [[Changing Drivers]]
+* [[Xwayland testing environment setup]]
 
 # Historical Information
 * [[History]]
