@@ -8,8 +8,6 @@ This page details the instructions for setting up Xwayland testing on Fedora (Fe
 sudo dnf update
 sudo dnf install @development-tools
 sudo dnf install @rpm-development-tools
-sudo dnf install -y dnf-plugin-core
 sudo dnf builddep -y xorg-x11-server-Xwayland
-sudo dnf intall git meson ninja-build
 sudo dnf download --source xorg-x11-server-Xwayland 
 ```
