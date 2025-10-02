@@ -35,7 +35,7 @@ should yield the following files
 ```
 curl -L "https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/<ID>.patch" -o ~/rpmbuild/SOURCES/mypatch.patch
 ```
-replace <ID> with the merge request number
+replace `<ID>` with the merge request number
 
 ## Declare patch in spec
 If "%autosetup% is not present in the Xwayland spec file, add the following line after %endif that holds Source0 and before %prep:
